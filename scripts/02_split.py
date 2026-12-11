@@ -12,9 +12,7 @@ Run:  .venv/bin/python -I scripts/02_split.py
 """
 import json
 
-import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedGroupKFold
 
 from socalert.config import (
     BLOCK_ROWS,
@@ -30,10 +28,7 @@ from socalert.config import (
     VAL_FOLDS,
 )
 from socalert.data import feature_columns
-
-
-def counts(df: pd.DataFrame) -> dict:
-    return {c: int((df[LABEL_COL] == c).sum()) for c in CLASSES}
+from socalert.split import add_groups_and_folds, check_integrity, class_counts as counts, clean, partition
 
 
 def main() -> None:
@@ -42,50 +37,10 @@ def main() -> None:
 
     df = pd.read_parquet(INTERIM_DIR / "cic3_raw.parquet")
     feats = feature_columns(df)
-    steps = {"raw": counts(df)}
-
-    # 1. Inf -> NaN
-    arr = df[feats].to_numpy()
-    n_inf_cells = int(np.isinf(arr).sum())
-    df[feats] = df[feats].replace([np.inf, -np.inf], np.nan)
-
-    # 2. exact duplicates
-    df = df[~df.duplicated(subset=feats + [LABEL_COL], keep="first")]
-    steps["after_exact_dedup"] = counts(df)
-
-    # 3. conflicting labels on identical features
-    conflict = df.duplicated(subset=feats, keep=False)
-    df = df[~conflict].reset_index(drop=True)
-    steps["after_conflict_drop"] = counts(df)
-
-    # 4. groups
-    df["group"] = df["src_file"] + ":" + (df["row_id"] // BLOCK_ROWS).astype(str)
-    df["uid"] = df["src_file"] + ":" + df["row_id"].astype(str)
-
-    # 5. grouped, class-stratified folds
-    sgkf = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
-    fold = np.full(len(df), -1, dtype=np.int8)
-    for k, (_, idx) in enumerate(sgkf.split(df, df[LABEL_COL], df["group"])):
-        fold[idx] = k
-    assert (fold >= 0).all()
-    df["fold"] = fold
-
-    parts = {
-        "train": df[df["fold"].isin(TRAIN_FOLDS)],
-        "val": df[df["fold"].isin(VAL_FOLDS)],
-        "test": df[df["fold"].isin(TEST_FOLDS)],
-    }
-
-    # integrity checks
-    g = {k: set(v["group"]) for k, v in parts.items()}
-    assert not (g["train"] & g["val"] or g["train"] & g["test"] or g["val"] & g["test"])
-    h = {k: set(pd.util.hash_pandas_object(v[feats], index=False)) for k, v in parts.items()}
-    feat_overlap = {
-        "train&val": len(h["train"] & h["val"]),
-        "train&test": len(h["train"] & h["test"]),
-        "val&test": len(h["val"] & h["test"]),
-    }
-    assert sum(feat_overlap.values()) == 0, feat_overlap
+    df, steps, n_inf_cells = clean(df, feats)
+    df = add_groups_and_folds(df)
+    parts = partition(df)
+    feat_overlap = check_integrity(parts, feats)  # raises on shared group / feature vector
 
     rep = {
         "block_rows": BLOCK_ROWS,

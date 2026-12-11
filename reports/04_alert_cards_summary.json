@@ -1,57 +1,57 @@
 {
   "val": {
-    "n_alerts": 36131,
+    "n_alerts": 36149,
     "outcomes": {
-      "true_alert": 36112,
-      "false_alarm": 19
+      "true_alert": 36123,
+      "false_alarm": 26
     },
     "by_ids_pred": {
       "DoS Hulk": {
-        "false_alarm": 19,
-        "true_alert": 34949
+        "false_alarm": 26,
+        "true_alert": 34954
       },
       "FTP-Patator": {
         "false_alarm": 0,
-        "true_alert": 1163
+        "true_alert": 1169
       }
     },
     "confidence_threshold_baseline": {
       "reject_if_ids_conf_below_0.6": {
-        "false_alarms_rejected": 14,
-        "false_alarms_total": 19,
-        "other_alerts_rejected": 29,
-        "other_alerts_total": 36112
+        "false_alarms_rejected": 11,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 16,
+        "other_alerts_total": 36123
       },
       "reject_if_ids_conf_below_0.7": {
         "false_alarms_rejected": 17,
-        "false_alarms_total": 19,
-        "other_alerts_rejected": 67,
-        "other_alerts_total": 36112
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 37,
+        "other_alerts_total": 36123
       },
       "reject_if_ids_conf_below_0.8": {
-        "false_alarms_rejected": 19,
-        "false_alarms_total": 19,
-        "other_alerts_rejected": 129,
-        "other_alerts_total": 36112
+        "false_alarms_rejected": 22,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 68,
+        "other_alerts_total": 36123
       },
       "reject_if_ids_conf_below_0.9": {
-        "false_alarms_rejected": 19,
-        "false_alarms_total": 19,
-        "other_alerts_rejected": 290,
-        "other_alerts_total": 36112
+        "false_alarms_rejected": 24,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 131,
+        "other_alerts_total": 36123
       }
     }
   },
   "test": {
-    "n_alerts": 35670,
+    "n_alerts": 35689,
     "outcomes": {
-      "true_alert": 35652,
-      "false_alarm": 18
+      "true_alert": 35663,
+      "false_alarm": 26
     },
     "by_ids_pred": {
       "DoS Hulk": {
-        "false_alarm": 18,
-        "true_alert": 34366
+        "false_alarm": 26,
+        "true_alert": 34377
       },
       "FTP-Patator": {
         "false_alarm": 0,
@@ -60,28 +60,28 @@
     },
     "confidence_threshold_baseline": {
       "reject_if_ids_conf_below_0.6": {
-        "false_alarms_rejected": 11,
-        "false_alarms_total": 18,
-        "other_alerts_rejected": 29,
-        "other_alerts_total": 35652
+        "false_alarms_rejected": 7,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 10,
+        "other_alerts_total": 35663
       },
       "reject_if_ids_conf_below_0.7": {
         "false_alarms_rejected": 15,
-        "false_alarms_total": 18,
-        "other_alerts_rejected": 59,
-        "other_alerts_total": 35652
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 38,
+        "other_alerts_total": 35663
       },
       "reject_if_ids_conf_below_0.8": {
-        "false_alarms_rejected": 16,
-        "false_alarms_total": 18,
-        "other_alerts_rejected": 139,
-        "other_alerts_total": 35652
+        "false_alarms_rejected": 18,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 74,
+        "other_alerts_total": 35663
       },
       "reject_if_ids_conf_below_0.9": {
-        "false_alarms_rejected": 17,
-        "false_alarms_total": 18,
-        "other_alerts_rejected": 260,
-        "other_alerts_total": 35652
+        "false_alarms_rejected": 22,
+        "false_alarms_total": 26,
+        "other_alerts_rejected": 126,
+        "other_alerts_total": 35663
       }
     }
   }

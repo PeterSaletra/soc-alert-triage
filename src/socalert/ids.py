@@ -107,3 +107,13 @@ class IDSModel:
     @staticmethod
     def load(path) -> "IDSModel":
         return joblib.load(path)
+
+
+def predict_frame(model: IDSModel, df: pd.DataFrame) -> pd.DataFrame:
+    """Per-row IDS output with identifiers: uid, src_file, row_id, group, Label, pred, p_<class>."""
+    proba = model.predict_proba(df)
+    out = df[["uid", "src_file", "row_id", "group", LABEL_COL]].copy()
+    out["pred"] = proba.idxmax(axis=1)
+    for c in CLASSES:
+        out[f"p_{c}"] = proba[c]
+    return out

@@ -3,11 +3,12 @@
 Alert = IDS predicted an attack class. For val and test writes
 data/processed/alerts_{split}.jsonl with, per alert:
   id, card (text for the LLM), ids_pred, ids_proba, observations,
-  reference {label, outcome}   <- evaluation only, never feed to the LLM
+  reference {label, outcome}   <- evaluation only, never feed to the LLM, meta {...}
+(schema: socalert/alerts.py)
 and reports/04_alert_cards_sample.md (every test false alarm + a few true alerts).
 
 Note: val/test alerts come from an IDS fitted on train, so they are out-of-sample.
-Train-split alerts for Llama need out-of-fold IDS predictions (separate step).
+Train-split alerts for Llama come from out-of-fold IDS predictions: scripts/05_oof_alerts.py.
 
 Run:  .venv/bin/python -I scripts/04_alert_cards.py
 """
@@ -16,46 +17,22 @@ import json
 import numpy as np
 import pandas as pd
 
-from socalert.cards import CARD_COLUMNS, build_card, flow_observations
-from socalert.config import CLASSES, LABEL_COL, PROCESSED_DIR, REPORTS_DIR, SEED
+from socalert.alerts import SOURCE_FIT_ON_TRAIN, build_alerts
+from socalert.cards import CARD_COLUMNS
+from socalert.config import PROCESSED_DIR, REPORTS_DIR, SEED
 
 
-def outcome(label: str, pred: str) -> str:
-    if label == pred:
-        return "true_alert"
-    return "false_alarm" if label == "BENIGN" else "wrong_attack_type"
-
-
-def build_alerts(split: str) -> list:
+def build_split_alerts(split: str) -> list:
     pred = pd.read_parquet(PROCESSED_DIR / f"{split}_pred.parquet")
-    pred = pred[pred["pred"] != "BENIGN"]
-    feats = pd.read_parquet(
-        PROCESSED_DIR / f"{split}.parquet", columns=["uid"] + CARD_COLUMNS
-    ).set_index("uid")
-    records = []
-    for r in pred.to_dict("records"):
-        row = feats.loc[r["uid"]]
-        proba = {c: float(r[f"p_{c}"]) for c in CLASSES}
-        aid = f"{split}-{r['uid']}"
-        label = r[LABEL_COL]
-        records.append(
-            {
-                "id": aid,
-                "card": build_card(row, proba),
-                "ids_pred": r["pred"],
-                "ids_proba": proba,
-                "observations": flow_observations(row),
-                "reference": {"label": label, "outcome": outcome(label, r["pred"])},
-            }
-        )
-    return records
+    flows = pd.read_parquet(PROCESSED_DIR / f"{split}.parquet", columns=["uid"] + CARD_COLUMNS)
+    return build_alerts(split, pred, flows, SOURCE_FIT_ON_TRAIN)
 
 
 def main() -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     summary, test_alerts = {}, None
     for split in ("val", "test"):
-        alerts = build_alerts(split)
+        alerts = build_split_alerts(split)
         with open(PROCESSED_DIR / f"alerts_{split}.jsonl", "w", encoding="utf-8") as f:
             for a in alerts:
                 f.write(json.dumps(a) + "\n")
