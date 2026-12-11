@@ -1,0 +1,346 @@
+{
+  "ids_config": "rf_default",
+  "ids_params": {},
+  "n_folds": 5,
+  "seed": 42,
+  "train_rows": 1364600,
+  "train_row_class_counts": {
+    "BENIGN": 1257814,
+    "DoS Hulk": 103317,
+    "FTP-Patator": 3469
+  },
+  "fold_rows": {
+    "0": 273051,
+    "1": 272929,
+    "2": 273039,
+    "3": 272698,
+    "4": 272883
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "fit_rows": 1091549,
+      "held_rows": 273051,
+      "fit_groups": 660,
+      "held_groups": 165,
+      "n_selected": 30,
+      "selected_overlap_with_final_ids": 29,
+      "alerts": 21450,
+      "false_alarms": 17,
+      "missed_attacks": 56
+    },
+    {
+      "fold": 1,
+      "fit_rows": 1091671,
+      "held_rows": 272929,
+      "fit_groups": 659,
+      "held_groups": 166,
+      "n_selected": 30,
+      "selected_overlap_with_final_ids": 29,
+      "alerts": 21375,
+      "false_alarms": 20,
+      "missed_attacks": 10
+    },
+    {
+      "fold": 2,
+      "fit_rows": 1091561,
+      "held_rows": 273039,
+      "fit_groups": 661,
+      "held_groups": 164,
+      "n_selected": 30,
+      "selected_overlap_with_final_ids": 30,
+      "alerts": 21065,
+      "false_alarms": 13,
+      "missed_attacks": 425
+    },
+    {
+      "fold": 3,
+      "fit_rows": 1091902,
+      "held_rows": 272698,
+      "fit_groups": 660,
+      "held_groups": 165,
+      "n_selected": 30,
+      "selected_overlap_with_final_ids": 29,
+      "alerts": 21148,
+      "false_alarms": 32,
+      "missed_attacks": 19
+    },
+    {
+      "fold": 4,
+      "fit_rows": 1091717,
+      "held_rows": 272883,
+      "fit_groups": 660,
+      "held_groups": 165,
+      "n_selected": 30,
+      "selected_overlap_with_final_ids": 29,
+      "alerts": 21300,
+      "false_alarms": 20,
+      "missed_attacks": 40
+    }
+  ],
+  "oof": {
+    "labels": [
+      "BENIGN",
+      "DoS Hulk",
+      "FTP-Patator"
+    ],
+    "confusion_matrix": [
+      [
+        1257712,
+        101,
+        1
+      ],
+      [
+        543,
+        102774,
+        0
+      ],
+      [
+        7,
+        0,
+        3462
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.9995628891280195,
+        "recall": 0.9999189069290054,
+        "f1": 0.9997408663331314,
+        "support": 1257814
+      },
+      "DoS Hulk": {
+        "precision": 0.9990182260024302,
+        "recall": 0.9947443305554748,
+        "f1": 0.9968766974470397,
+        "support": 103317
+      },
+      "FTP-Patator": {
+        "precision": 0.9997112330349408,
+        "recall": 0.9979821274142404,
+        "f1": 0.9988459319099827,
+        "support": 3469
+      }
+    },
+    "macro_f1": 0.998487831896718,
+    "macro_f1_attacks_only": 0.9978613146785111,
+    "accuracy": 0.999522204308955,
+    "alerts": {
+      "n_alerts": 106338,
+      "true_alert": 106236,
+      "wrong_attack_type": 0,
+      "false_alarm": 102,
+      "missed_attack": 550,
+      "false_alarm_by_predicted_class": {
+        "DoS Hulk": 101,
+        "FTP-Patator": 1
+      },
+      "alert_precision": 0.9990407944478926
+    }
+  },
+  "train_in_sample_for_comparison": {
+    "labels": [
+      "BENIGN",
+      "DoS Hulk",
+      "FTP-Patator"
+    ],
+    "confusion_matrix": [
+      [
+        1257809,
+        5,
+        0
+      ],
+      [
+        3,
+        103314,
+        0
+      ],
+      [
+        0,
+        0,
+        3469
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.9999976149058842,
+        "recall": 0.999996024849461,
+        "f1": 0.9999968198770406,
+        "support": 1257814
+      },
+      "DoS Hulk": {
+        "precision": 0.9999516061905361,
+        "recall": 0.9999709631522402,
+        "f1": 0.9999612845777115,
+        "support": 103317
+      },
+      "FTP-Patator": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3469
+      }
+    },
+    "macro_f1": 0.9999860348182507,
+    "macro_f1_attacks_only": 0.9999806422888557,
+    "accuracy": 0.9999941374761835,
+    "alerts": {
+      "n_alerts": 106788,
+      "true_alert": 106783,
+      "wrong_attack_type": 0,
+      "false_alarm": 5,
+      "missed_attack": 3,
+      "false_alarm_by_predicted_class": {
+        "DoS Hulk": 5,
+        "FTP-Patator": 0
+      },
+      "alert_precision": 0.9999531782597295
+    }
+  },
+  "val_test_alerts_for_comparison": {
+    "val": {
+      "rows": 455437,
+      "alerts": {
+        "n_alerts": 36149,
+        "true_alert": 36123,
+        "wrong_attack_type": 0,
+        "false_alarm": 26,
+        "missed_attack": 46,
+        "false_alarm_by_predicted_class": {
+          "DoS Hulk": 26,
+          "FTP-Patator": 0
+        },
+        "alert_precision": 0.9992807546543473
+      }
+    },
+    "test": {
+      "rows": 454969,
+      "alerts": {
+        "n_alerts": 35689,
+        "true_alert": 35663,
+        "wrong_attack_type": 0,
+        "false_alarm": 26,
+        "missed_attack": 34,
+        "false_alarm_by_predicted_class": {
+          "DoS Hulk": 26,
+          "FTP-Patator": 0
+        },
+        "alert_precision": 0.9992714842108212
+      }
+    }
+  },
+  "train_full": {
+    "n_alerts": 106338,
+    "outcomes": {
+      "true_alert": 106236,
+      "false_alarm": 102
+    },
+    "by_ids_pred": {
+      "DoS Hulk": {
+        "true_alert": 102774,
+        "false_alarm": 101
+      },
+      "FTP-Patator": {
+        "true_alert": 3462,
+        "false_alarm": 1
+      }
+    },
+    "by_reference_label": {
+      "DoS Hulk": 102774,
+      "FTP-Patator": 3462,
+      "BENIGN": 102
+    },
+    "weighted_outcomes": {
+      "false_alarm": 102.0,
+      "true_alert": 106236.0
+    },
+    "ids_confidence": {
+      "true_alert": {
+        "n": 106236,
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "false_alarm": {
+        "n": 102,
+        "median": 0.64,
+        "p10": 0.53,
+        "p90": 0.847
+      },
+      "wrong_attack_type": {
+        "n": 0
+      }
+    },
+    "confidence_threshold_baseline": {
+      "reject_if_ids_conf_below_0.6": {
+        "false_alarms_rejected": 36,
+        "false_alarms_total": 102,
+        "other_alerts_rejected": 76,
+        "other_alerts_total": 106236
+      },
+      "reject_if_ids_conf_below_0.7": {
+        "false_alarms_rejected": 65,
+        "false_alarms_total": 102,
+        "other_alerts_rejected": 208,
+        "other_alerts_total": 106236
+      },
+      "reject_if_ids_conf_below_0.8": {
+        "false_alarms_rejected": 85,
+        "false_alarms_total": 102,
+        "other_alerts_rejected": 367,
+        "other_alerts_total": 106236
+      },
+      "reject_if_ids_conf_below_0.9": {
+        "false_alarms_rejected": 96,
+        "false_alarms_total": 102,
+        "other_alerts_rejected": 649,
+        "other_alerts_total": 106236
+      }
+    }
+  },
+  "train_sampled": {
+    "n_alerts": 30000,
+    "outcomes": {
+      "true_alert": 29898,
+      "false_alarm": 102
+    },
+    "by_ids_pred": {
+      "DoS Hulk": {
+        "true_alert": 26436,
+        "false_alarm": 101
+      },
+      "FTP-Patator": {
+        "true_alert": 3462,
+        "false_alarm": 1
+      }
+    },
+    "by_reference_label": {
+      "DoS Hulk": 26436,
+      "FTP-Patator": 3462,
+      "BENIGN": 102
+    },
+    "weighted_outcomes": {
+      "false_alarm": 102.0,
+      "true_alert": 106236.0
+    },
+    "budget": 30000,
+    "hard_confidence": 0.9
+  },
+  "split_rows": {
+    "train": {
+      "BENIGN": 1257814,
+      "DoS Hulk": 103317,
+      "FTP-Patator": 3469
+    },
+    "val": {
+      "BENIGN": 419268,
+      "DoS Hulk": 34992,
+      "FTP-Patator": 1177
+    },
+    "test": {
+      "BENIGN": 419272,
+      "DoS Hulk": 34410,
+      "FTP-Patator": 1287
+    }
+  },
+  "seconds": 205
+}
