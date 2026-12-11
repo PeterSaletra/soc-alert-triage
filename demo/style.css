@@ -1,0 +1,54 @@
+.stMainBlockContainer {
+    max-width: 88rem;
+    padding-top: 3.25rem;
+}
+
+.st-key-dashboard_summary [data-testid="stMetric"] {
+    background: var(--st-secondary-background-color, #172337);
+    border-top: 3px solid var(--st-primary-color, #77a9ff);
+}
+
+.st-key-dashboard_summary [data-testid="stMetricValue"] {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+}
+
+.st-key-dashboard_summary [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] {
+    border-top-color: #f192a4;
+}
+
+.st-key-dashboard_summary [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] {
+    border-top-color: #e8bd70;
+}
+
+.st-key-dashboard_summary [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] {
+    border-top-color: #6dcac3;
+}
+
+.st-key-soc_navigation [role="radiogroup"] label {
+    width: 100%;
+    min-height: 2.5rem;
+    padding-inline: 0.6rem;
+    border-radius: 0.5rem;
+}
+
+.st-key-soc_navigation [role="radiogroup"] label:has(input:checked) {
+    background: var(--st-secondary-background-color, #1d2d46);
+}
+
+@media (max-width: 640px) {
+    .stMainBlockContainer {
+        padding-top: 2.5rem;
+    }
+
+    .st-key-dashboard_summary [data-testid="stHorizontalBlock"] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .st-key-dashboard_summary [data-testid="stColumn"] {
+        width: auto !important;
+        min-width: 0;
+    }
+}
