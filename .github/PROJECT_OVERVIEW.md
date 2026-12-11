@@ -1,5 +1,7 @@
 # Brief projektu: adaptacja Llamy do decyzji SOC
 
+> **Aktualizacja decyzji (11.12.2026):** w pierwszej wersji realizujemy dostrojenie Llama-3.2-1B-Instruct metodą LoRA z oryginalną głowicą generatywną, bez dodatkowej głowicy klasyfikacyjnej. Opcjonalnym rozszerzeniem jest eksperymentalne porównanie Llama + głowica klasyfikacyjna (zamrożona baza) oraz Llama + LoRA na tych samych danych. Pierwotna koncepcja głowicy opisana poniżej pozostaje udokumentowanym wariantem porównawczym, a bieżący plan ma pierwszeństwo w zakresie metody treningu. Temat projektu i docelowe funkcje SOC pozostają bez zmian.
+
 ## 1. Proponowany temat i decyzja projektowa
 
 **Opis i priorytetyzacja alertów IDS z wykorzystaniem Llamy dostrojonej do klasyfikacji.**

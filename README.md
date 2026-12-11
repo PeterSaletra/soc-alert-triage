@@ -1,25 +1,78 @@
 # soc-alert-triage
 
-Triage alertów IDS: klasyczny Random Forest generuje alerty, Llama 3.2 1B Instruct z nową głowicą klasyfikacyjną ocenia, które z nich są prawdziwe. Zakres i uzasadnienia: [.github/PROJECT_OVERVIEW.md](.github/PROJECT_OVERVIEW.md). Lista zadań: [TASKS.md](TASKS.md).
+Triage alertów IDS: klasyczny Random Forest generuje alerty, a Llama 3.2 1B Instruct dostrojona metodą LoRA ocenia, które z nich są prawdziwe. Opcjonalny eksperyment to porównanie z Llamą z trenowaną głowicą klasyfikacyjną i zamrożoną bazą. Zakres i uzasadnienia: [.github/PROJECT_OVERVIEW.md](.github/PROJECT_OVERVIEW.md). Lista zadań: [TASKS.md](TASKS.md).
 
 ## Dane
 
 CIC-IDS2017, oryginalne CSV (MachineLearningCVE, 8 plików dziennych, 2 830 743 przepływy). Zostają trzy klasy: `BENIGN`, `DoS Hulk`, `FTP-Patator`.
 
-Oficjalny link UNB z bezpośrednim pobraniem już nie działa. Pliki pobrano z mirrora HF `c01dsnap/CIC-IDS2017`; liczebności wszystkich 15 etykiet zgadzają się z opublikowanymi (suma 2 830 743).
+Oficjalny link UNB z bezpośrednim pobraniem już nie działa. Korzystamy z publicznego mirrora HF `c01dsnap/CIC-IDS2017`, rewizja `4e9edfa727f800b6f595bc2ee7420527156562b2`. Skrypt pobierania sprawdza rozmiar i SHA-256 wszystkich ośmiu CSV, wznawia nieukończone pobrania i nie wymaga konta HF.
 
-```bash
-mkdir -p data/raw/cicids2017_ml && cd data/raw/cicids2017_ml
-for f in Monday-WorkingHours Tuesday-WorkingHours Wednesday-workingHours \
-         Thursday-WorkingHours-Morning-WebAttacks Thursday-WorkingHours-Afternoon-Infilteration \
-         Friday-WorkingHours-Morning Friday-WorkingHours-Afternoon-PortScan Friday-WorkingHours-Afternoon-DDos; do
-  curl -L --fail -O "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/$f.pcap_ISCX.csv"
-done
+Po przygotowaniu środowiska Python:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/00_download_data.py
 ```
+
+Na Linux/macOS: `.venv/bin/python -I scripts/00_download_data.py`.
 
 `data/` i `models/` są w `.gitignore`.
 
+## Model bazowy LLM
+
+1. Pobierz plik [Llama-3.2-1B-Instruct-f16.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/blob/main/Llama-3.2-1B-Instruct-f16.gguf) (wariant F16, 2,48 GB) z publicznego repozytorium bartowski. Pobranie nie wymaga konta Hugging Face; obowiązuje licencja Llama 3.2.
+2. Utwórz katalog `llm/` w głównym katalogu projektu, jeśli jeszcze nie istnieje.
+3. Umieść pobrany plik pod dokładną ścieżką `llm/Llama-3.2-1B-Instruct-f16.gguf`.
+
+Pliki `llm/*.gguf` są wykluczone przez `.gitignore`. Nie dodawaj wag modelu do repozytorium.
+
 ## Uruchomienie
+
+### Windows 11 (AMD Radeon RX 9070 XT)
+
+Do etapu LLM używamy oddzielnego środowiska `.venv` z Pythonem 3.12.
+PyTorch należy zainstalować w wariancie ROCm dla Windows (nie domyślnym
+wariancie z PyPI). Instrukcja AMD: [PyTorch 2.9.1 / ROCm 7.2.1](https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.2.1/docs/install/installrad/windows/install-pytorch.html).
+
+Po zainstalowaniu PyTorch w `.venv`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e . "transformers>=4.57,<5" "accelerate>=1,<2" safetensors sentencepiece pytest
+.\.venv\Scripts\python.exe scripts/00_check_environment.py --require-gpu
+```
+
+Skrypt kontrolny sprawdza wersje bibliotek, dostępność GPU oraz pojedynczy
+krok uczenia głowicy na małej Llamie o losowych wagach, bez logowania i bez
+pobierania modelu. To test środowiska, nie test jakości klasyfikatora.
+
+W lokalnym środowisku zweryfikowano również wczytanie modelu GGUF F16 oraz
+inferencję na RX 9070 XT z `gguf==0.19.0`. Wersja PEFT 0.17.1 poprawnie
+dołącza adapter; PEFT 0.18.0 powoduje błąd związany z brakiem obsługi
+`torch.distributed.tensor` w tym wydaniu PyTorch ROCm na Windows.
+Pełny pilotaż treningu pozostaje w trakcie weryfikacji (patrz [TASKS.md](TASKS.md)).
+
+Kompletność plików przekazywanych z etapu IDS można sprawdzić bez uruchamiania
+modelu ani modyfikacji danych:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/00_check_training_inputs.py
+```
+
+Skrypt kontroluje obecność modelu i podstawową strukturę lokalnych plików
+`alerts_train.jsonl`, `alerts_val.jsonl` oraz `alerts_test.jsonl`. Nie zastępuje
+kontroli podziału danych, etykiet ani testów gotowego treningu.
+
+Przygotowanie danych i uruchomienie IDS na Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/00_download_data.py
+.\.venv\Scripts\python.exe -X utf8 -I scripts/01_prepare_data.py
+.\.venv\Scripts\python.exe -X utf8 -I scripts/02_split.py
+.\.venv\Scripts\python.exe -X utf8 -I scripts/03_train_rf.py
+.\.venv\Scripts\python.exe -X utf8 -I scripts/04_alert_cards.py
+```
+
+### Dane i IDS (Linux / macOS)
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e .

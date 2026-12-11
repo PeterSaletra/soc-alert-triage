@@ -222,3 +222,4 @@ __marimo__/
 # soc-alert-triage: data and model artifacts (large, reproducible from scripts/)
 /data/
 /models/
+/llm/*.gguf
