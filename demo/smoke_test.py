@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -49,18 +50,29 @@ class DemoSmokeTest(unittest.TestCase):
             report = Path(temp_dir) / "llm_report.json"
             alerts.write_text(json.dumps({
                 "id": "test-001",
+                "card": "IDS prediction (model output, not confirmed): DoS Hulk",
                 "observations": {"Destination port": "80"},
                 "ids_pred": "DoS Hulk",
                 "ids_proba": {"BENIGN": 0.3, "DoS Hulk": 0.7, "FTP-Patator": 0},
-                "reference": {"label": "BENIGN"},
+                "reference": {"label": "BENIGN", "outcome": "false_alarm"},
+                "meta": {
+                    "split": "test", "uid": "001", "group": "g1", "ids_source": "fit_on_train",
+                    "oof_fold": None, "sample_weight": 1.0,
+                },
             }), encoding="utf-8")
             predictions.write_text(json.dumps({
                 "id": "test-001",
                 "llm_pred": "DoS Hulk",
                 "description": "Zapisany opis.",
             }), encoding="utf-8")
-            baseline_path = APP.resolve().parents[1] / "reports" / "04_alert_cards_summary.json"
+            reports_dir = APP.resolve().parents[1] / "reports"
+            baseline_path = Path(temp_dir) / "04_alert_cards_summary.json"
+            shutil.copyfile(reports_dir / baseline_path.name, baseline_path)
             test_summary = json.loads(baseline_path.read_text(encoding="utf-8"))["test"]
+            rf_path = Path(temp_dir) / "03_rf_report.json"
+            rf_report = json.loads((reports_dir / rf_path.name).read_text(encoding="utf-8"))
+            rf_report["test"]["macro_f1"] = 0.1234
+            rf_path.write_text(json.dumps(rf_report), encoding="utf-8")
             overall = {
                 "false_alarms_rejected": 0,
                 "false_alarms_total": test_summary["outcomes"]["false_alarm"],
@@ -69,7 +81,16 @@ class DemoSmokeTest(unittest.TestCase):
             }
             report.write_text(json.dumps({"overall": overall, "by_ids_pred": {}}), encoding="utf-8")
 
-            arguments = [str(APP), "--alerts", str(alerts), "--llm", str(predictions), "--llm-report", str(report)]
+            ids_arguments = [str(APP), "--alerts", str(alerts), "--reports", temp_dir]
+            with patch.object(sys, "argv", ids_arguments):
+                app = AppTest.from_file(str(APP)).run()
+                app.sidebar.radio[0].set_value("Alerty").run()
+                self.assert_no_app_errors(app)
+                self.assertIn("oczekujemy na plik", app.info[0].value)
+                self.assertEqual(app.metric[1].value, "Brak wyniku")
+                self.assertEqual(app.metric[2].value, "Średni")
+
+            arguments = [*ids_arguments, "--llm", str(predictions), "--llm-report", str(report)]
             with patch.object(sys, "argv", arguments):
                 app = AppTest.from_file(str(APP)).run()
                 app.sidebar.radio[0].set_value("Alerty").run()
@@ -80,6 +101,7 @@ class DemoSmokeTest(unittest.TestCase):
                 app.sidebar.radio[0].set_value("Wyniki eksperymentu").run()
                 app.text_input[0].set_value("test-001").run()
                 self.assert_no_app_errors(app)
+                self.assertEqual(app.metric[0].value, "0.1234")
                 self.assertEqual(app.text[0].value, "Klasa referencyjna: BENIGN")
                 self.assertEqual(app.dataframe[1].value.iloc[-1]["Metoda"], "Llama 3.2 1B Instruct + LoRA")
 

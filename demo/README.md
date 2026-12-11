@@ -34,13 +34,21 @@ Pewność IDS to wynik dla wybranej przez IDS klasy. Reguła służy wyłącznie
 
 ## Podłączenie wyników eksperymentu
 
+Umieść `alerts_test.jsonl` w `data/processed/`. Dashboard i lista mogą korzystać z eksportu IDS już przed otrzymaniem predykcji Llamy. Widok eksperymentu domyślnie czyta raporty RF z repozytorium. Dla lokalnie odtworzonego eksperymentu użyj `--reports data/reproduced_reports`, jeśli w tym katalogu zapisano raporty 03 i 04 z tego samego przebiegu co eksport.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run demo/app.py --server.address 127.0.0.1 -- --alerts data/processed/alerts_test.jsonl
+```
+
+Gdy będą dostępne predykcje Llamy i raport z testu, uruchom aplikację z dodatkowymi plikami:
+
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run demo/app.py --server.address 127.0.0.1 -- --alerts data/processed/alerts_test.jsonl --llm data/processed/llm_test.jsonl --llm-report reports/llm_test.json
 ```
 
 - `--alerts` przyjmuje JSONL generowany przez `scripts/04_alert_cards.py` z polami `id`, `observations`, `ids_pred` i `ids_proba`. Opcjonalne `reference.label` jest dostępne w widoku ewaluacji. Opcjonalny `status` to `Nowy`, `Do weryfikacji` lub `Sprawdzony`.
 - `--llm` jest opcjonalny. Każdy wiersz JSONL zawiera `id` z eksportu IDS, `llm_pred` (`BENIGN`, `DoS Hulk` lub `FTP-Patator`) i tekst `description`. Przy braku predykcji dla danego ID aplikacja pokazuje „Brak wyniku”. Wartości priorytetu wylicza lokalnie według tabeli powyżej.
-- `--llm-report` jest opcjonalny. Porównanie korzysta z raportu dla tego samego testowego zbioru alertów co `reports/04_alert_cards_summary.json`. Obiekty `overall` oraz `by_ids_pred` (z wpisami według klas przewidzianych przez IDS) zawierają liczniki opisane poniżej. Eksporty i raport powinny pochodzić z tego samego przebiegu.
+- `--llm-report` jest opcjonalny. Porównanie wymaga tego samego testowego zbioru alertów co `04_alert_cards_summary.json` w wybranym katalogu raportów. Obiekt `overall` oraz wpisy w `by_ids_pred` (według klasy przewidzianej przez IDS) zawierają liczniki opisane poniżej. Eksporty i raport powinny pochodzić z tego samego przebiegu.
 
 | Pole licznika w raporcie Llamy | Znaczenie |
 |---|---|

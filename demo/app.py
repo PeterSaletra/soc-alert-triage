@@ -16,6 +16,7 @@ REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
 def parse_args():
     parser = argparse.ArgumentParser(description="Wczytaj zapisane wyniki do demonstracji SOC.")
     parser.add_argument("--alerts", type=Path, help="Eksport alertów IDS w formacie JSONL.")
+    parser.add_argument("--reports", type=Path, default=REPORTS_DIR, help="Katalog raportów Random Forest.")
     parser.add_argument("--llm", type=Path, help="Predykcje i opisy Llamy w formacie JSONL.")
     parser.add_argument("--llm-report", type=Path, help="Raport z testu Llamy w formacie JSON.")
     args = parser.parse_args()
@@ -106,7 +107,7 @@ def read_report(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def show_experiment(alerts, llm_report_path):
+def show_experiment(alerts, reports_dir, llm_report_path):
     st.header("Wyniki eksperymentu")
     split = st.radio(
         "Zbiór", ("test", "val"),
@@ -114,14 +115,14 @@ def show_experiment(alerts, llm_report_path):
         horizontal=True, key="experiment_split",
     )
     try:
-        rf_report = read_report(REPORTS_DIR / "03_rf_report.json")[split]
-        summary = read_report(REPORTS_DIR / "04_alert_cards_summary.json")[split]
+        rf_report = read_report(reports_dir / "03_rf_report.json")[split]
+        summary = read_report(reports_dir / "04_alert_cards_summary.json")[split]
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Nie udało się odczytać raportów IDS: {error}")
         return
 
     st.subheader("Random Forest · wszystkie przepływy")
-    st.caption("Wyniki z raportów dostępnych w repozytorium. Eksperyment RF jest przewidziany do ponownego uruchomienia.")
+    st.caption("Źródło: raport bazowy Random Forest (03_rf_report.json).")
     first, second, third = st.columns(3)
     first.metric("Macro-F1", f"{rf_report['macro_f1']:.4f}")
     second.metric("Accuracy", f"{rf_report['accuracy']:.4f}")
@@ -212,8 +213,10 @@ def main():
     st.title("Triage alertów SOC")
     if synthetic:
         st.info("Tryb demonstracyjny · syntetyczne alerty i symulowane odpowiedzi Llamy.")
+    elif args.llm is None:
+        st.info("Zapisane alerty IDS · oczekujemy na plik predykcji Llamy.")
     else:
-        st.caption("Zapisane alerty IDS i wyniki eksperymentu.")
+        st.caption("Zapisane alerty IDS i predykcje Llamy z eksperymentu.")
     page = st.sidebar.radio("Widok", ("Dashboard", "Alerty", "Wyniki eksperymentu"))
     try:
         alerts = load_alerts(args.alerts or DEMO_ALERTS, args.llm, synthetic)
@@ -222,7 +225,7 @@ def main():
         return
 
     if page == "Wyniki eksperymentu":
-        show_experiment(alerts, args.llm_report)
+        show_experiment(alerts, args.reports, args.llm_report)
     elif not alerts:
         st.info("W pliku nie ma alertów.")
     elif page == "Alerty":
