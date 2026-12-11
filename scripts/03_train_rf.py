@@ -14,25 +14,10 @@ import time
 
 import pandas as pd
 
-from socalert.config import CLASSES, LABEL_COL, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR
+from socalert.config import LABEL_COL, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR, RF_CONFIGS as CONFIGS
 from socalert.data import feature_columns
-from socalert.ids import IDSModel
+from socalert.ids import IDSModel, predict_frame as pred_frame
 from socalert.metrics import alert_outcomes, cm_markdown, evaluate
-
-CONFIGS = {
-    "rf_default": {},
-    "rf_balanced": {"class_weight": "balanced_subsample"},
-    "rf_leaf5": {"min_samples_leaf": 5},
-}
-
-
-def pred_frame(model: IDSModel, df: pd.DataFrame) -> pd.DataFrame:
-    proba = model.predict_proba(df)
-    out = df[["uid", "src_file", "row_id", "group", LABEL_COL]].copy()
-    out["pred"] = proba.idxmax(axis=1)
-    for c in CLASSES:
-        out[f"p_{c}"] = proba[c]
-    return out
 
 
 def main() -> None:
