@@ -1,0 +1,23 @@
+{
+  "result": "passed",
+  "scope": "neutral full-checkpoint smoke test",
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "base_dtype": "torch.float16",
+  "steps": 4,
+  "trainable_parameters": 851968,
+  "changed_adapter_tensors": 64,
+  "tokenization_examples": 4,
+  "losses": [
+    1.709945559501648,
+    1.1729223728179932,
+    0.8423968553543091,
+    0.5807058215141296
+  ],
+  "peak_gpu_gib": 2.564831256866455,
+  "train_seconds": 4.246486599906348,
+  "total_seconds": 68.30187960003968,
+  "fresh_base_reload": true,
+  "saved_tokenizer_verified": true,
+  "reload_max_abs_logit_difference": 0.0
+}

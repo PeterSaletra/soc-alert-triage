@@ -1,0 +1,361 @@
+{
+  "scope": "synthetic administrative note formatting and grounding only",
+  "device": "AMD Radeon RX 9070 XT",
+  "dtype": "float16",
+  "cases": 6,
+  "repeats_per_case": 3,
+  "warmup_runs_per_variant": 6,
+  "max_new_tokens": 60,
+  "input_token_min": 85,
+  "input_token_max": 88,
+  "baseline": {
+    "cases": 6,
+    "strict_counts": {
+      "exact": 4,
+      "source": 4,
+      "material": 6,
+      "review": 6,
+      "human_confirmation": 6
+    },
+    "grounding_counts": {
+      "source_value": 6,
+      "material_value": 6,
+      "review_value": 6,
+      "confirmation_value": 6,
+      "fully_grounded": 6
+    },
+    "eot_count": 6,
+    "deterministic_count": 6,
+    "latency": {
+      "n_runs": 18,
+      "mean_ms": 377.4142000086916,
+      "median_ms": 377.0493999472819,
+      "p95_ms": 430.7514000684023,
+      "generated_tokens_per_second": 54.758582655847945
+    },
+    "allocated_before_generation_gib": 2.3770852088928223,
+    "peak_allocated_generation_gib": 2.3851685523986816,
+    "results": [
+      {
+        "id": "SYN-001",
+        "note": "Source documentation: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": false,
+          "source": false,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-002",
+        "note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-003",
+        "note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-004",
+        "note": "Source documentation: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": false,
+          "source": false,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-005",
+        "note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-006",
+        "note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      }
+    ]
+  },
+  "adapter": {
+    "cases": 6,
+    "strict_counts": {
+      "exact": 6,
+      "source": 6,
+      "material": 6,
+      "review": 6,
+      "human_confirmation": 6
+    },
+    "grounding_counts": {
+      "source_value": 6,
+      "material_value": 6,
+      "review_value": 6,
+      "confirmation_value": 6,
+      "fully_grounded": 6
+    },
+    "eot_count": 6,
+    "deterministic_count": 6,
+    "latency": {
+      "n_runs": 18,
+      "mean_ms": 514.0375111045109,
+      "median_ms": 516.2702000234276,
+      "p95_ms": 562.3853000579402,
+      "generated_tokens_per_second": 39.55612750836638
+    },
+    "allocated_before_generation_gib": 2.3802590370178223,
+    "peak_allocated_generation_gib": 2.3883423805236816,
+    "results": [
+      {
+        "id": "SYN-001",
+        "note": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-002",
+        "note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-003",
+        "note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-004",
+        "note": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-005",
+        "note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      },
+      {
+        "id": "SYN-006",
+        "note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "strict": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        },
+        "grounding": {
+          "source_value": true,
+          "material_value": true,
+          "review_value": true,
+          "confirmation_value": true,
+          "fully_grounded": true
+        },
+        "eot_reached": true,
+        "deterministic_repeats": true
+      }
+    ]
+  },
+  "synthetic_inputs": [
+    {
+      "id": "SYN-001",
+      "source": "unverified",
+      "material": "attached",
+      "review": "awaiting clarification",
+      "expected_note": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required."
+    },
+    {
+      "id": "SYN-002",
+      "source": "unverified",
+      "material": "attached",
+      "review": "handover pending",
+      "expected_note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required."
+    },
+    {
+      "id": "SYN-003",
+      "source": "unverified",
+      "material": "pending",
+      "review": "started",
+      "expected_note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required."
+    },
+    {
+      "id": "SYN-004",
+      "source": "documented",
+      "material": "attached",
+      "review": "started",
+      "expected_note": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required."
+    },
+    {
+      "id": "SYN-005",
+      "source": "documented",
+      "material": "pending",
+      "review": "handover pending",
+      "expected_note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required."
+    },
+    {
+      "id": "SYN-006",
+      "source": "pending",
+      "material": "pending",
+      "review": "queued",
+      "expected_note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required."
+    }
+  ],
+  "limitations": [
+    "Only six distinct held-out synthetic cases, not real SOC accuracy.",
+    "Repeated timing runs do not increase the quality sample size.",
+    "Strict formatting and correct field values are separate outcomes.",
+    "No incident verdicts are predicted; human confirmation is required."
+  ]
+}

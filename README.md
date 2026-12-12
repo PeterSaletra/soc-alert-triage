@@ -37,7 +37,7 @@ wariancie z PyPI). Instrukcja AMD: [PyTorch 2.9.1 / ROCm 7.2.1](https://rocm.doc
 Po zainstalowaniu PyTorch w `.venv`:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e . "transformers>=4.57,<5" "accelerate>=1,<2" safetensors sentencepiece pytest
+.\.venv\Scripts\python.exe -m pip install -e . "transformers==4.57.6" "accelerate>=1,<2" "peft==0.17.1" "gguf==0.19.0" safetensors sentencepiece pytest
 .\.venv\Scripts\python.exe scripts/00_check_environment.py --require-gpu
 ```
 
@@ -49,7 +49,65 @@ W lokalnym środowisku zweryfikowano również wczytanie modelu GGUF F16 oraz
 inferencję na RX 9070 XT z `gguf==0.19.0`. Wersja PEFT 0.17.1 poprawnie
 dołącza adapter; PEFT 0.18.0 powoduje błąd związany z brakiem obsługi
 `torch.distributed.tensor` w tym wydaniu PyTorch ROCm na Windows.
-Pełny pilotaż treningu pozostaje w trakcie weryfikacji (patrz [TASKS.md](TASKS.md)).
+
+### Neutralny pilotaż LoRA na pełnym checkpointcie
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/07_lora_smoke.py --output models/lora_smoke_run
+```
+
+Skrypt uruchamia cztery kroki optymalizatora na pełnej Llamie 1B FP16,
+na neutralnych przykładach klasyfikacji owoców i warzyw. Kontroluje tokeny
+graniczne Llama 3, maskowanie promptu, skończoność straty i gradientów,
+aktualizację wyłącznie adaptera oraz zgodność logitów po ponownym wczytaniu
+adaptera do świeżo załadowanego modelu bazowego. Zapisuje adapter,
+tokenizer (sam format fast, bez kopiowania pliku GGUF) i `smoke_report.json`
+w katalogu podanym przez `--output`.
+Katalog nie może wcześniej istnieć. Jest to test techniczny, nie trening
+na kartach SOC ani ocena jakości modelu.
+
+Testy jednostkowe formatu tokenizacji nie wymagają GPU ani checkpointu:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_llm_format.py -q
+```
+
+### Adapter LoRA do notatek przeglądowych (eksperyment syntetyczny)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/08_train_review_notes.py
+```
+
+Osobny, ograniczony eksperyment generowania notatek na potrzeby analityka.
+Model przepisuje trzy jawne statusy administracyjne do czterowierszowego
+formatu, kończącego się informacją o konieczności potwierdzenia przez
+człowieka. Nie wykorzystuje ruchu sieciowego, etykiet ataków ani wyników
+detektora i nie podejmuje decyzji o zamknięciu alertu.
+Zbiór składa się z 48 syntetycznych, unikalnych kombinacji (36/6/6).
+Najlepsza epoka wybierana jest na podstawie straty walidacyjnej, a końcowe
+porównanie formatu odpowiedzi bazowej Llamy i adaptera odbywa się po
+ponownym wczytaniu adaptera, na sześciu odłożonych kombinacjach.
+Domyślny katalog wynikowy to `models/lora_review_notes/`; do powtórki
+wybierz nowy katalog za pomocą `--output`. Nie jest to docelowy klasyfikator
+alertów ani dowód skuteczności w rzeczywistym SOC.
+
+### Ewaluacja notatek i demonstracja offline
+
+Ponowne wczytanie modelu z adapterem oraz pomiar jakości i wydajności:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -I scripts/09_eval_review_notes.py --output reports/09_review_notes_benchmark_v2.json
+.\.venv\Scripts\python.exe -X utf8 -I scripts/10_export_review_demo.py --report reports/09_review_notes_benchmark_v2.json --output-dir demo/review_notes_v2
+```
+
+Gotowy, samodzielny widok: [`demo/review_notes/index.html`](demo/review_notes/index.html).
+Nie wymaga GPU ani serwera, działa również bez internetu. Format pliku
+integracyjnego i instrukcję dla zespołu opisano w [demo/README.md](demo/README.md).
+Raport porównawczy: [reports/09_review_notes_benchmark.json](reports/09_review_notes_benchmark.json).
+Pomiar obejmuje osobno ścisły format, zgodność wartości i czas generowania
+na sześciu syntetycznych przypadkach, nie klasyfikację incydentów.
+
+### Kontrola danych IDS
 
 Kompletność plików przekazywanych z etapu IDS można sprawdzić bez uruchamiania
 modelu ani modyfikacji danych:

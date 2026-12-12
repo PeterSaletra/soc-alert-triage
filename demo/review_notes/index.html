@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SOC | Przegląd notatek</title>
+  <style>
+    :root{color-scheme:light;--ink:#182b3c;--sub:#566b7e;--border:#dce5eb;--blue:#136b87;--teal:#14766d;--bg:#f3f6f9}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:#102e43;color:white;padding:32px max(24px,calc((100vw - 1240px)/2)) 36px;border-bottom:4px solid #27aa9b}
+    header small{color:#9bdad1;letter-spacing:.13em;font-weight:700}h1{margin:7px 0 6px;font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.035em}header p{margin:0;color:#c5d9e4;max-width:740px;line-height:1.6}
+    main{max-width:1240px;margin:auto;padding:24px}h2{font-size:1.12rem;margin:0 0 16px}h3{font-size:.96rem;margin:0 0 10px}p{line-height:1.5}
+    .notice{padding:12px 15px;background:#e1f3f0;border:1px solid #b9ded8;border-radius:9px;color:#225a53;font-size:.87rem;display:flex;gap:10px;align-items:center;margin-bottom:20px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.metric,.panel{background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 3px 12px #18394f08}
+    .metric{padding:16px}.metric .label{font-size:.77rem;text-transform:uppercase;font-weight:700;letter-spacing:.06em;color:var(--sub)}.metric strong{display:block;font-size:1.65rem;margin:7px 0 2px}.metric small{color:var(--sub)}
+    .layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}.panel{padding:20px}.filters{display:grid;gap:10px;margin-bottom:14px}label{font-size:.8rem;font-weight:650;color:var(--sub)}select{width:100%;font:inherit;padding:8px;margin-top:4px;border-radius:7px;border:1px solid var(--border);background:white;color:var(--ink)}
+    #case-list{display:grid;gap:7px}.case{width:100%;border:1px solid var(--border);background:#fff;border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}.case:hover,.case[aria-selected=true]{border-color:var(--blue);background:#edf6fa}.case span{display:block;font-weight:650}.case small{font-size:.78rem;color:var(--sub)}
+    .badge{display:inline-block;font-size:.73rem;font-weight:700;padding:5px 8px;background:#e5f4f0;color:var(--teal);border-radius:5px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.field{padding:12px;background:#f5f8fa;border-radius:7px;overflow-wrap:anywhere}.field small{display:block;color:var(--sub);margin-bottom:4px}.field strong{font-size:.9rem}
+    .notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.note{background:#f8fafb;padding:14px;border:1px solid var(--border);border-radius:8px;min-width:0}.note.adapted{border-color:#b7dfd5;background:#f3fbf8}.note pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font: .85rem/1.6 ui-monospace,"Cascadia Code",monospace;color:var(--ink)}.check{font-size:.78rem;margin:12px 0 0;color:var(--sub)}.check strong{color:var(--teal)}
+    details{border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px}summary{cursor:pointer;font-weight:650;font-size:.9rem}details pre{white-space:pre-wrap;font-size:.83rem}footer{font-size:.78rem;color:var(--sub);margin-top:22px}
+    @media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}@media(max-width:460px){main{padding:14px}.fields{grid-template-columns:1fr}.metric strong{font-size:1.35rem}.panel{padding:14px}}
+  </style>
+</head>
+<body>
+<header><small>PROJEKT BADAWCZY · DEMO OFFLINE</small><h1>Notatki przeglądowe SOC</h1><p>Porównanie odpowiedzi Llamy 3.2 1B i adaptera LoRA dla kontrolowanych, syntetycznych statusów administracyjnych.</p></header>
+<main>
+  <div class="notice"><strong>Ważne:</strong> dane syntetyczne. Aplikacja nie monitoruje sieci, nie klasyfikuje ataków i nie zamyka alertów. Potwierdzenie należy do człowieka.</div>
+  <section class="metrics" aria-label="Podsumowanie eksperymentu" id="metrics"></section>
+  <div class="layout">
+    <aside class="panel"><h2>Przypadki testowe</h2><div class="filters"><label>Status źródła<select id="source-filter"><option value="">Wszystkie</option></select></label><label>Status przeglądu<select id="review-filter"><option value="">Wszystkie</option></select></label></div><div id="case-list" role="listbox" aria-label="Przypadki syntetyczne"></div></aside>
+    <section class="panel" id="detail" aria-live="polite"><h2>Wybierz przypadek</h2></section>
+  </div>
+  <footer id="footer"></footer>
+</main>
+<script id="payload" type="application/json">{
+  "schema_version": 1,
+  "scope": "synthetic administrative note formatting and grounding only",
+  "device": "AMD Radeon RX 9070 XT",
+  "case_count": 6,
+  "repeats_per_case": 3,
+  "metrics": {
+    "baseline": {
+      "exact": 4,
+      "grounded": 6,
+      "median_ms": 377.0493999472819,
+      "p95_ms": 430.7514000684023,
+      "generation_peak_gib": 2.3851685523986816
+    },
+    "adapter": {
+      "exact": 6,
+      "grounded": 6,
+      "median_ms": 516.2702000234276,
+      "p95_ms": 562.3853000579402,
+      "generation_peak_gib": 2.3883423805236816
+    }
+  },
+  "cases": [
+    {
+      "id": "SYN-001",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "unverified",
+      "material": "attached",
+      "review": "awaiting clarification",
+      "expected_note": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source documentation: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": false,
+            "source": false,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SYN-002",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "unverified",
+      "material": "attached",
+      "review": "handover pending",
+      "expected_note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SYN-003",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "unverified",
+      "material": "pending",
+      "review": "started",
+      "expected_note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SYN-004",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "documented",
+      "material": "attached",
+      "review": "started",
+      "expected_note": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source documentation: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": false,
+            "source": false,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SYN-005",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "documented",
+      "material": "pending",
+      "review": "handover pending",
+      "expected_note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    },
+    {
+      "id": "SYN-006",
+      "origin": "synthetic",
+      "human_review_required": true,
+      "source": "pending",
+      "material": "pending",
+      "review": "queued",
+      "expected_note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+      "variants": {
+        "baseline": {
+          "note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        },
+        "adapter": {
+          "note": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+          "strict": {
+            "exact": true,
+            "source": true,
+            "material": true,
+            "review": true,
+            "human_confirmation": true
+          },
+          "grounding": {
+            "source_value": true,
+            "material_value": true,
+            "review_value": true,
+            "confirmation_value": true,
+            "fully_grounded": true
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Only six distinct held-out synthetic cases, not real SOC accuracy.",
+    "Repeated timing runs do not increase the quality sample size.",
+    "Strict formatting and correct field values are separate outcomes.",
+    "No incident verdicts are predicted; human confirmation is required."
+  ]
+}</script>
+<script>
+  'use strict';
+  const data = JSON.parse(document.getElementById('payload').textContent);
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, cls) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  const metric = (label,value,sub) => {const box=el('div',undefined,'metric');box.append(el('div',label,'label'),el('strong',value),el('small',sub));return box;};
+  const {baseline:b,adapter:a}=data.metrics,n=data.case_count;
+  $('metrics').append(metric('Format bazowy',`${b.exact}/${n}`,'Llama 3.2 1B'),metric('Format po LoRA',`${a.exact}/${n}`,'Ścisły format notatki'),metric('Treść po LoRA',`${a.grounded}/${n}`,'Zgodność wartości pól'),metric('Czas po LoRA',`${Math.round(a.median_ms)} ms`,`Baza: ${Math.round(b.median_ms)} ms`));
+  const sourceFilter=$('source-filter'),reviewFilter=$('review-filter');
+  for(const [select,key] of [[sourceFilter,'source'],[reviewFilter,'review']]){for(const value of [...new Set(data.cases.map(c=>c[key]))].sort()){const option=el('option',value);option.value=value;select.appendChild(option);}}
+  let selected=null;
+  function noteCard(title,variant,adapted=false){const card=el('article',undefined,adapted?'note adapted':'note');card.append(el('h3',title),el('pre',variant.note));const p=el('p',undefined,'check');p.append(el('span','Format: '),el('strong',variant.strict.exact?'zgodny':'niepełny'),el('span',' · Treść: '),el('strong',variant.grounding.fully_grounded?'zgodna':'do weryfikacji'));card.append(p);return card;}
+  function renderDetail(c){selected=c.id;const detail=$('detail');detail.replaceChildren();const badge=el('span','DANE SYNTETYCZNE','badge');detail.append(badge,el('h2',`Przypadek ${c.id}`));const fields=el('div',undefined,'fields');for(const [label,key] of [['Dokumentacja źródła','source'],['Materiały','material'],['Przegląd','review']]){const f=el('div',undefined,'field');f.append(el('small',label),el('strong',c[key]));fields.append(f);}detail.append(fields);const notes=el('div',undefined,'notes');notes.append(noteCard('Llama bazowa',c.variants.baseline),noteCard('Llama + LoRA',c.variants.adapter,true));detail.append(notes);const ref=el('details');ref.append(el('summary','Notatka referencyjna'),el('pre',c.expected_note));detail.append(ref,el('p','Status: wymagana weryfikacja przez analityka.','check'));}
+  function renderList(){const visible=data.cases.filter(c=>(!sourceFilter.value||c.source===sourceFilter.value)&&(!reviewFilter.value||c.review===reviewFilter.value));const list=$('case-list');list.replaceChildren();if(!visible.length){selected=null;$('detail').replaceChildren(el('p','Brak przypadków dla wybranych filtrów.'));list.append(el('p','Brak wyników.'));return;}if(!visible.some(c=>c.id===selected))renderDetail(visible[0]);for(const c of visible){const btn=el('button',undefined,'case');btn.type='button';btn.setAttribute('role','option');btn.setAttribute('aria-selected',String(c.id===selected));btn.append(el('span',c.id),el('small',`${c.source} · ${c.review}`));btn.addEventListener('click',()=>{renderDetail(c);renderList();});list.append(btn);}}
+  sourceFilter.addEventListener('change',renderList);reviewFilter.addEventListener('change',renderList);renderList();
+  $('footer').textContent=`Sprzęt: ${data.device}. ${n} niezależnych przypadków syntetycznych, ${data.repeats_per_case} powtórzenia pomiaru na przypadek. Nie jest to ocena rzeczywistej skuteczności IDS ani ocena ryzyka biznesowego.`;
+</script>
+</body>
+</html>

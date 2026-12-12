@@ -91,29 +91,55 @@ w teście trwało 23,86 s, a wagi zajmowały około 2,3 GiB pamięci GPU.
 - [x] Llama-3.2-1B-Instruct ładuje się na GPU, generuje krótki tekst, zapisany czas i zajęta pamięć.
 - [x] Wagi GGUF F16 pobrane do `llm/` i zweryfikowane przez SHA-256.
 
-## 3. IDS out-of-fold dla zbioru treningowego — DO ZROBIENIA
+## 3. IDS out-of-fold dla zbioru treningowego — GOTOWE
+
+**Integracja (12.12.2026):** kod osoby 2 z `feature/ids-data` został scalony z `llm-triage` (merge `4b1baad`). Artefakty są dostępne lokalnie. Kontrola struktury: 30 000 rekordów treningowych, 36 126 walidacyjnych i 35 654 testowych, bez niepoprawnych rekordów lub powtórzonych identyfikatorów. Pełny zestaw testów po otrzymaniu danych: 32 zaliczone (dwa ostrzeżenia scikit-learn dotyczące przyszłej wersji API).
 
 Do dostrajania Llamy wynik IDS na treningu musi pochodzić z modelu niewidzącego tych przepływów ([PROJECT_OVERVIEW.md](.github/PROJECT_OVERVIEW.md), punkt 5).
 
-- [ ] Grupowy K-fold po kolumnie `group` na `train.parquet`, `IDSModel.fit` osobno w każdym foldzie (selekcja cech też).
-- [ ] Alerty OOF i karty dla treningu, z tym samym `build_card`.
-- [ ] Zdecydować o próbkowaniu BENIGN/Hulk do budżetu kilka–kilkadziesiąt tysięcy kart, z zachowaniem wszystkich fałszywych alarmów.
+- [x] Grupowy K-fold po kolumnie `group` na `train.parquet`, `IDSModel.fit` osobno w każdym foldzie (selekcja cech też).
+- [x] Alerty OOF i karty dla treningu, z tym samym `build_card`.
+- [x] Ustalone próbkowanie zbioru treningowego (30 000 kart), zweryfikowane przez testy artefaktów.
 
 ## 4. Llama + LoRA — W TRAKCIE (docelowy trening po 2 i 3)
 
-Stan testu zgodności: PEFT 0.18.0 nie działa z ograniczoną obsługą `torch.distributed` w tej wersji ROCm pod Windows. PEFT 0.17.1 z `gguf==0.19.0` poprawnie dołącza adapter do pełnego modelu. W próbnej konfiguracji 1 703 936 z 1 237 518 336 parametrów było trenowalnych (0,1377%). Pilotaż zatrzymał się na kontroli zgodności tokenizacji promptu i odpowiedzi, przed krokiem optymalizatora; trening oraz zapis/odczyt adaptera nie są jeszcze zweryfikowane.
+Stan testu zgodności: PEFT 0.18.0 nie działa z ograniczoną obsługą `torch.distributed` w tej wersji ROCm pod Windows. PEFT 0.17.1 z `gguf==0.19.0` poprawnie dołącza adapter do pełnego modelu. Wcześniejszy pilotaż zatrzymał się na kontroli tokenizacji promptu i odpowiedzi, przed krokiem optymalizatora.
 
-Dodatkowa diagnostyka: neutralny test na małym modelu o losowych wagach zakończył się pomyślnie — aktualizacja parametrów LoRA na GPU i zapis/ponowne wczytanie adaptera dały zgodne wyniki. Nie jest to trening checkpointu 1B ani ocena jakości. Odczyt tokenizera GGUF zwrócił zgodny tekst w 3/3 neutralnych przykładach, natomiast kontrola prefiksu identyfikatorów tokenów nie przeszła w żadnym z nich (0/3). Pełny pilotaż pozostaje nieukończony.
+Dodatkowa diagnostyka: neutralny test na małym modelu o losowych wagach zakończył się pomyślnie. Wcześniejsza kontrola prefiksu identyfikatorów tokenów GGUF nie przeszła (0/3), ponieważ pełny tekst tokenizowany razem nie gwarantuje identycznego prefiksu. Nowy moduł `src/socalert/llm_format.py` buduje segmenty oddzielnie, z jawnymi tokenami granicznymi Llama 3, i maskuje prompt oraz padding w funkcji straty.
 
-Stan na 12.12.2026: ponowny test odczytu zwykłego tekstu przez tokenizer GGUF przeszedł (3/3). Skrypt `scripts/00_check_training_inputs.py` potwierdza obecność pliku modelu; brak jeszcze wszystkich trzech plików kart alertów (`alerts_train.jsonl`, `alerts_val.jsonl`, `alerts_test.jsonl`). Kontrola ta sprawdza wyłącznie strukturę i kompletność plików, nie gotowość treningu modelu.
+**Aktualizacja 12.12.2026:** neutralny pilotaż na pełnym checkpointcie 1B FP16 (`scripts/07_lora_smoke.py`) zakończony pomyślnie. Poprawne maski i odczyt odpowiedzi 4/4; 851 968 trenowalnych parametrów, cztery kroki optymalizatora, skończone gradienty, 64 zmienione tensory LoRA. Szczytowe użycie pamięci GPU 2,56 GiB, czas kroków 4,25 s. Ponowne wczytanie adaptera na świeżo załadowanym modelu bazowym oraz tokenizera z dysku dało identyczne logity dla jednego neutralnego promptu (maks. różnica 0,0). Raport: [reports/07_lora_smoke_report.json](reports/07_lora_smoke_report.json). To potwierdzenie działania środowiska, nie trening na kartach SOC ani ewaluacja jakości modelu.
+
+Skrypt `scripts/00_check_training_inputs.py` potwierdza obecność modelu i wszystkich trzech plików kart alertów. Kontrola ta sprawdza wyłącznie strukturę i kompletność plików.
+
+Po dodaniu pięciu testów formatu tokenizacji pełen zestaw testów: **37 zaliczonych**, dwa dotychczasowe ostrzeżenia scikit-learn. Zapis tokenizera wyłącznie w formacie fast zapobiega kopiowaniu całego GGUF do katalogu adaptera; potwierdzono odczyt zapisanego tokenizera bez tego zbędnego pliku.
 
 - [ ] Przygotować etykietowane przykłady instrukcja–odpowiedź na podstawie kart alertów, z ustalonym formatem klasyfikacji.
 - [x] Zweryfikować wczytanie modelu oraz możliwość dołączenia adaptera w PEFT 0.17.1.
 - [x] Niezależny test działania LoRA na GPU oraz zapisu/odczytu na małym modelu losowym.
-- [ ] Zweryfikować poprawność tokenizacji i zakończenie neutralnego pilotażu treningu.
+- [x] Zweryfikować poprawność tokenizacji i zakończenie neutralnego pilotażu treningu na pełnej Llamie 1B.
+- [x] Zweryfikować zapis i ponowne wczytanie neutralnego adaptera oraz tokenizera na świeżo załadowanej bazie.
 - [ ] Dostroić adapter LoRA, zachowując zamrożone wagi bazowe; konfigurację wybrać na walidacji.
-- [ ] Zweryfikować zapis i ponowne wczytanie adaptera.
+- [ ] Zweryfikować zapis i ponowne wczytanie docelowego adaptera.
 - [ ] Opcjonalnie: wytrenować samą głowicę klasyfikacyjną na zamrożonej bazie i porównać z LoRA.
+
+### Eksperyment pomocniczy — generowanie notatek dla analityka (GOTOWE)
+
+Na syntetycznych statusach administracyjnych uruchomiono niezależny trening
+adaptera LoRA do wiernego zapisu notatki przeglądowej (`scripts/08_train_review_notes.py`).
+Zestaw: 36/6/6 rozłącznych kombinacji, dwie epoki, 36 kroków optymalizatora.
+Strata walidacyjna: 0,15883 (baza) → 0,000139 (epoka 2). Po ponownym
+wczytaniu adaptera dokładna zgodność formatu na sześciu odłożonych
+przykładach wyniosła 6/6 wobec 4/6 dla bazy. Szczyt pamięci GPU: 3,12 GiB.
+Adapter: `models/lora_review_notes/`; [raport](reports/08_review_notes_report.json).
+To mały eksperyment formatowania notatek, nie klasyfikacja ataków, ocena
+ryzyka ani decyzja o odrzuceniu alertu. Nie zalicza docelowych zadań klasyfikacji.
+
+- [x] Niezależny pomiar notatek na zapisanym adapterze: format 4/6 → 6/6,
+  wierność wartości 6/6 → 6/6, mediana generowania 377 → 516 ms (18 pomiarów
+  na wariant, 6 unikalnych syntetycznych przypadków). Różnica formatu nie
+  oznacza poprawy klasyfikacji ani dokładności wartości.
+- [x] Eksport wyników notatek i statyczny widok porównawczy offline:
+  `demo/review_notes/index.html`, kontrakt w `demo/README.md`.
 
 ## 5. Porównanie: ile FA Llama odrzuca, ile prawdziwych ataków przy tym przeocza — DO ZROBIENIA (po 4)
 

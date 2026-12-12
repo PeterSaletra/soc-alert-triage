@@ -1,0 +1,200 @@
+{
+  "scope": "synthetic administrative notes; no incident classification",
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "counts": {
+    "train": 36,
+    "val": 6,
+    "test": 6
+  },
+  "trainable_parameters": 851968,
+  "changed_adapter_tensors": 64,
+  "steps": 36,
+  "initial_val_loss": 0.15882961098104714,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.040510015090047896,
+      "val_loss": 0.0004412125291613241
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00025294860744098615,
+      "val_loss": 0.00013928096620171952
+    }
+  ],
+  "selected_epoch": 2,
+  "peak_gpu_gib": 3.116563320159912,
+  "training_and_load_seconds": 50.25268929998856,
+  "total_seconds": 89.16102420003153,
+  "fresh_base_reload": true,
+  "baseline_test": {
+    "n": 6,
+    "counts": {
+      "exact": 4,
+      "source": 4,
+      "material": 6,
+      "review": 6,
+      "human_confirmation": 6
+    },
+    "examples": [
+      {
+        "input": "Source documentation: unverified\nSupporting material: attached\nAnalyst review: awaiting clarification",
+        "expected": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "generated": "Source documentation: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": false,
+          "source": false,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: unverified\nSupporting material: attached\nAnalyst review: handover pending",
+        "expected": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "generated": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: unverified\nSupporting material: pending\nAnalyst review: started",
+        "expected": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "generated": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: documented\nSupporting material: attached\nAnalyst review: started",
+        "expected": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "generated": "Source documentation: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": false,
+          "source": false,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: documented\nSupporting material: pending\nAnalyst review: handover pending",
+        "expected": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "generated": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: pending\nSupporting material: pending\nAnalyst review: queued",
+        "expected": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "generated": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      }
+    ]
+  },
+  "adapted_test": {
+    "n": 6,
+    "counts": {
+      "exact": 6,
+      "source": 6,
+      "material": 6,
+      "review": 6,
+      "human_confirmation": 6
+    },
+    "examples": [
+      {
+        "input": "Source documentation: unverified\nSupporting material: attached\nAnalyst review: awaiting clarification",
+        "expected": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "generated": "Source: unverified\nMaterial: attached\nReview: awaiting clarification\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: unverified\nSupporting material: attached\nAnalyst review: handover pending",
+        "expected": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "generated": "Source: unverified\nMaterial: attached\nReview: handover pending\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: unverified\nSupporting material: pending\nAnalyst review: started",
+        "expected": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "generated": "Source: unverified\nMaterial: pending\nReview: started\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: documented\nSupporting material: attached\nAnalyst review: started",
+        "expected": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "generated": "Source: documented\nMaterial: attached\nReview: started\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: documented\nSupporting material: pending\nAnalyst review: handover pending",
+        "expected": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "generated": "Source: documented\nMaterial: pending\nReview: handover pending\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      },
+      {
+        "input": "Source documentation: pending\nSupporting material: pending\nAnalyst review: queued",
+        "expected": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "generated": "Source: pending\nMaterial: pending\nReview: queued\nConclusion: Human confirmation required.",
+        "checks": {
+          "exact": true,
+          "source": true,
+          "material": true,
+          "review": true,
+          "human_confirmation": true
+        }
+      }
+    ]
+  },
+  "limitation": "This tiny synthetic evaluation measures format adherence only, not real SOC accuracy."
+}

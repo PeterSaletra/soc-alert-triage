@@ -2,58 +2,7 @@
   "sweep_val": {
     "rf_default": {
       "params": {},
-      "fit_seconds": 41.7,
-      "labels": [
-        "BENIGN",
-        "DoS Hulk",
-        "FTP-Patator"
-      ],
-      "confusion_matrix": [
-        [
-          419242,
-          26,
-          0
-        ],
-        [
-          38,
-          34954,
-          0
-        ],
-        [
-          8,
-          0,
-          1169
-        ]
-      ],
-      "per_class": {
-        "BENIGN": {
-          "precision": 0.9998902902062544,
-          "recall": 0.9999379871585716,
-          "f1": 0.9999141381136144,
-          "support": 419268
-        },
-        "DoS Hulk": {
-          "precision": 0.9992567181246427,
-          "recall": 0.9989140374942844,
-          "f1": 0.9990853484250843,
-          "support": 34992
-        },
-        "FTP-Patator": {
-          "precision": 1.0,
-          "recall": 0.9932030586236194,
-          "f1": 0.9965899403239556,
-          "support": 1177
-        }
-      },
-      "macro_f1": 0.9985298089542182,
-      "macro_f1_attacks_only": 0.99783764437452,
-      "accuracy": 0.9998419100775738
-    },
-    "rf_balanced": {
-      "params": {
-        "class_weight": "balanced_subsample"
-      },
-      "fit_seconds": 39.1,
+      "fit_seconds": 49.5,
       "labels": [
         "BENIGN",
         "DoS Hulk",
@@ -66,45 +15,45 @@
           0
         ],
         [
-          41,
-          34951,
+          40,
+          34952,
           0
         ],
         [
-          14,
+          11,
           0,
-          1163
+          1166
         ]
       ],
       "per_class": {
         "BENIGN": {
-          "precision": 0.9998688274365304,
+          "precision": 0.9998783660989623,
           "recall": 0.9999332169400001,
-          "f1": 0.9999010211516607,
+          "f1": 0.9999057907672567,
           "support": 419268
         },
         "DoS Hulk": {
-          "precision": 0.9991995197118271,
-          "recall": 0.9988283036122543,
-          "f1": 0.9990138771776879,
+          "precision": 0.999199542595769,
+          "recall": 0.998856881572931,
+          "f1": 0.9990281827016521,
           "support": 34992
         },
         "FTP-Patator": {
           "precision": 1.0,
-          "recall": 0.9881053525913339,
-          "f1": 0.994017094017094,
+          "recall": 0.9906542056074766,
+          "f1": 0.9953051643192489,
           "support": 1177
         }
       },
-      "macro_f1": 0.9976439974488143,
-      "macro_f1_attacks_only": 0.996515485597391,
-      "accuracy": 0.9998177574505365
+      "macro_f1": 0.9980797125960525,
+      "macro_f1_attacks_only": 0.9971666735104505,
+      "accuracy": 0.9998265402240046
     },
-    "rf_leaf5": {
+    "rf_balanced": {
       "params": {
-        "min_samples_leaf": 5
+        "class_weight": "balanced_subsample"
       },
-      "fit_seconds": 41.7,
+      "fit_seconds": 47.7,
       "labels": [
         "BENIGN",
         "DoS Hulk",
@@ -112,13 +61,13 @@
       ],
       "confusion_matrix": [
         [
-          419247,
-          21,
+          419237,
+          31,
           0
         ],
         [
-          49,
-          34943,
+          38,
+          34954,
           0
         ],
         [
@@ -129,15 +78,15 @@
       ],
       "per_class": {
         "BENIGN": {
-          "precision": 0.9998497531659154,
-          "recall": 0.9999499127050001,
-          "f1": 0.9998998304272232,
+          "precision": 0.999875980528943,
+          "recall": 0.999926061612143,
+          "f1": 0.9999010204434523,
           "support": 419268
         },
         "DoS Hulk": {
-          "precision": 0.9993993822217138,
-          "recall": 0.9985996799268404,
-          "f1": 0.9989993710332209,
+          "precision": 0.9991139059596971,
+          "recall": 0.9989140374942844,
+          "f1": 0.9990139617302828,
           "support": 34992
         },
         "FTP-Patator": {
@@ -147,12 +96,63 @@
           "support": 1177
         }
       },
-      "macro_f1": 0.9976387651591794,
-      "macro_f1_attacks_only": 0.9965082325251575,
-      "accuracy": 0.9998155617571695
+      "macro_f1": 0.9976440253969431,
+      "macro_f1_attacks_only": 0.9965155278736884,
+      "accuracy": 0.9998177574505365
+    },
+    "rf_leaf5": {
+      "params": {
+        "min_samples_leaf": 5
+      },
+      "fit_seconds": 48.1,
+      "labels": [
+        "BENIGN",
+        "DoS Hulk",
+        "FTP-Patator"
+      ],
+      "confusion_matrix": [
+        [
+          419249,
+          19,
+          0
+        ],
+        [
+          54,
+          34938,
+          0
+        ],
+        [
+          8,
+          0,
+          1169
+        ]
+      ],
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9998521383889285,
+          "recall": 0.9999546829235716,
+          "f1": 0.9999034080271507,
+          "support": 419268
+        },
+        "DoS Hulk": {
+          "precision": 0.9994564750979775,
+          "recall": 0.9984567901234568,
+          "f1": 0.9989563825072553,
+          "support": 34992
+        },
+        "FTP-Patator": {
+          "precision": 1.0,
+          "recall": 0.9932030586236194,
+          "f1": 0.9965899403239556,
+          "support": 1177
+        }
+      },
+      "macro_f1": 0.9984832436194538,
+      "macro_f1_attacks_only": 0.9977731614156055,
+      "accuracy": 0.9998221488372706
     }
   },
-  "chosen": "rf_default",
+  "chosen": "rf_leaf5",
   "feature_selection": {
     "start": 77,
     "constant_dropped": [
@@ -187,36 +187,36 @@
     ],
     "after_variance_corr": 51,
     "importance_top_k": {
-      "Bwd Packet Length Std": 0.10743,
-      "Max Packet Length": 0.09621,
-      "Bwd Packet Length Mean": 0.09211,
-      "Flow IAT Max": 0.08997,
-      "Packet Length Variance": 0.08908,
-      "Destination Port": 0.05945,
-      "Bwd Packet Length Max": 0.05559,
-      "Packet Length Mean": 0.04172,
-      "Fwd IAT Std": 0.04019,
-      "Flow IAT Std": 0.02798,
-      "Flow Packets/s": 0.02353,
-      "Flow Duration": 0.02248,
-      "Idle Min": 0.02242,
-      "Flow IAT Mean": 0.02147,
-      "Fwd IAT Mean": 0.02118,
-      "Fwd Header Length": 0.01962,
-      "Fwd Packet Length Mean": 0.01934,
-      "Fwd Packet Length Max": 0.01818,
-      "Bwd Header Length": 0.01741,
-      "Init_Win_bytes_backward": 0.01314,
-      "Init_Win_bytes_forward": 0.01232,
-      "Fwd Packet Length Std": 0.01167,
-      "Total Length of Fwd Packets": 0.01152,
-      "Total Fwd Packets": 0.00863,
-      "FIN Flag Count": 0.0078,
-      "Bwd IAT Mean": 0.00711,
-      "Fwd IAT Min": 0.00498,
-      "Fwd PSH Flags": 0.00408,
-      "Bwd Packet Length Min": 0.00392,
-      "Bwd Packets/s": 0.00335
+      "Bwd Packet Length Std": 0.10885,
+      "Max Packet Length": 0.09687,
+      "Bwd Packet Length Mean": 0.09129,
+      "Flow IAT Max": 0.09001,
+      "Packet Length Variance": 0.08984,
+      "Destination Port": 0.0586,
+      "Bwd Packet Length Max": 0.05548,
+      "Packet Length Mean": 0.04632,
+      "Fwd IAT Std": 0.04016,
+      "Flow IAT Std": 0.02841,
+      "Flow Packets/s": 0.02385,
+      "Flow Duration": 0.02257,
+      "Flow IAT Mean": 0.02153,
+      "Fwd IAT Mean": 0.02126,
+      "Fwd Header Length": 0.01913,
+      "Fwd Packet Length Mean": 0.01898,
+      "Idle Min": 0.01881,
+      "Fwd Packet Length Max": 0.01762,
+      "Bwd Header Length": 0.01758,
+      "Init_Win_bytes_backward": 0.01357,
+      "Init_Win_bytes_forward": 0.01248,
+      "Fwd Packet Length Std": 0.01181,
+      "Total Length of Fwd Packets": 0.01038,
+      "Total Fwd Packets": 0.00866,
+      "FIN Flag Count": 0.00748,
+      "Bwd IAT Mean": 0.00696,
+      "Fwd IAT Min": 0.00495,
+      "Bwd Packet Length Min": 0.00388,
+      "Fwd PSH Flags": 0.00348,
+      "Bwd Packets/s": 0.00342
     },
     "final": 30
   },
@@ -233,11 +233,11 @@
     "Flow IAT Std",
     "Flow Packets/s",
     "Flow Duration",
-    "Idle Min",
     "Flow IAT Mean",
     "Fwd IAT Mean",
     "Fwd Header Length",
     "Fwd Packet Length Mean",
+    "Idle Min",
     "Fwd Packet Length Max",
     "Bwd Header Length",
     "Init_Win_bytes_backward",
@@ -248,8 +248,8 @@
     "FIN Flag Count",
     "Bwd IAT Mean",
     "Fwd IAT Min",
-    "Fwd PSH Flags",
     "Bwd Packet Length Min",
+    "Fwd PSH Flags",
     "Bwd Packets/s"
   ],
   "val": {
@@ -260,13 +260,13 @@
     ],
     "confusion_matrix": [
       [
-        419242,
-        26,
+        419249,
+        19,
         0
       ],
       [
-        38,
-        34954,
+        54,
+        34938,
         0
       ],
       [
@@ -277,15 +277,15 @@
     ],
     "per_class": {
       "BENIGN": {
-        "precision": 0.9998902902062544,
-        "recall": 0.9999379871585716,
-        "f1": 0.9999141381136144,
+        "precision": 0.9998521383889285,
+        "recall": 0.9999546829235716,
+        "f1": 0.9999034080271507,
         "support": 419268
       },
       "DoS Hulk": {
-        "precision": 0.9992567181246427,
-        "recall": 0.9989140374942844,
-        "f1": 0.9990853484250843,
+        "precision": 0.9994564750979775,
+        "recall": 0.9984567901234568,
+        "f1": 0.9989563825072553,
         "support": 34992
       },
       "FTP-Patator": {
@@ -295,20 +295,20 @@
         "support": 1177
       }
     },
-    "macro_f1": 0.9985298089542182,
-    "macro_f1_attacks_only": 0.99783764437452,
-    "accuracy": 0.9998419100775738,
+    "macro_f1": 0.9984832436194538,
+    "macro_f1_attacks_only": 0.9977731614156055,
+    "accuracy": 0.9998221488372706,
     "alerts": {
-      "n_alerts": 36149,
-      "true_alert": 36123,
+      "n_alerts": 36126,
+      "true_alert": 36107,
       "wrong_attack_type": 0,
-      "false_alarm": 26,
-      "missed_attack": 46,
+      "false_alarm": 19,
+      "missed_attack": 62,
       "false_alarm_by_predicted_class": {
-        "DoS Hulk": 26,
+        "DoS Hulk": 19,
         "FTP-Patator": 0
       },
-      "alert_precision": 0.9992807546543473
+      "alert_precision": 0.9994740630017163
     }
   },
   "test": {
@@ -319,13 +319,13 @@
     ],
     "confusion_matrix": [
       [
-        419246,
-        26,
+        419261,
+        11,
         0
       ],
       [
-        33,
-        34377,
+        53,
+        34357,
         0
       ],
       [
@@ -336,15 +336,15 @@
     ],
     "per_class": {
       "BENIGN": {
-        "precision": 0.999918908605228,
-        "recall": 0.9999379877501956,
-        "f1": 0.9999284480867019,
+        "precision": 0.9998712185349916,
+        "recall": 0.9999737640481596,
+        "f1": 0.9999224886624762,
         "support": 419272
       },
       "DoS Hulk": {
-        "precision": 0.9992442519547714,
-        "recall": 0.9990409764603313,
-        "f1": 0.9991426038684551,
+        "precision": 0.9996799348230913,
+        "recall": 0.9984597500726533,
+        "f1": 0.9990694698886272,
         "support": 34410
       },
       "FTP-Patator": {
@@ -354,20 +354,20 @@
         "support": 1287
       }
     },
-    "macro_f1": 0.9995608001918148,
-    "macro_f1_attacks_only": 0.9993769762443714,
-    "accuracy": 0.9998681228830976,
+    "macro_f1": 0.9995344357237971,
+    "macro_f1_attacks_only": 0.9993404092544573,
+    "accuracy": 0.9998571331233557,
     "alerts": {
-      "n_alerts": 35689,
-      "true_alert": 35663,
+      "n_alerts": 35654,
+      "true_alert": 35643,
       "wrong_attack_type": 0,
-      "false_alarm": 26,
-      "missed_attack": 34,
+      "false_alarm": 11,
+      "missed_attack": 54,
       "false_alarm_by_predicted_class": {
-        "DoS Hulk": 26,
+        "DoS Hulk": 11,
         "FTP-Patator": 0
       },
-      "alert_precision": 0.9992714842108212
+      "alert_precision": 0.9996914792169181
     }
   },
   "test_no_destination_port": {
@@ -378,55 +378,55 @@
     ],
     "confusion_matrix": [
       [
-        419212,
-        57,
-        3
+        419245,
+        25,
+        2
       ],
       [
-        54,
-        34356,
+        100,
+        34310,
         0
       ],
       [
-        2,
+        3,
         0,
-        1285
+        1284
       ]
     ],
     "per_class": {
       "BENIGN": {
-        "precision": 0.9998664338800004,
-        "recall": 0.9998568948081437,
-        "f1": 0.9998616643213204,
+        "precision": 0.9997543806098992,
+        "recall": 0.9999356026636647,
+        "f1": 0.9998449834251508,
         "support": 419272
       },
       "DoS Hulk": {
-        "precision": 0.9983436492023363,
-        "recall": 0.9984306887532693,
-        "f1": 0.9983871670807725,
+        "precision": 0.999271880005825,
+        "recall": 0.99709386806161,
+        "f1": 0.9981816859407957,
         "support": 34410
       },
       "FTP-Patator": {
-        "precision": 0.9976708074534162,
-        "recall": 0.9984459984459985,
-        "f1": 0.9980582524271845,
+        "precision": 0.9984447900466563,
+        "recall": 0.9976689976689976,
+        "f1": 0.998056743101438,
         "support": 1287
       }
     },
-    "macro_f1": 0.9987690279430925,
-    "macro_f1_attacks_only": 0.9982227097539784,
-    "accuracy": 0.9997450375739886,
+    "macro_f1": 0.9986944708224614,
+    "macro_f1_attacks_only": 0.9981192145211168,
+    "accuracy": 0.9997142662467113,
     "alerts": {
-      "n_alerts": 35701,
-      "true_alert": 35641,
+      "n_alerts": 35621,
+      "true_alert": 35594,
       "wrong_attack_type": 0,
-      "false_alarm": 60,
-      "missed_attack": 56,
+      "false_alarm": 27,
+      "missed_attack": 103,
       "false_alarm_by_predicted_class": {
-        "DoS Hulk": 57,
-        "FTP-Patator": 3
+        "DoS Hulk": 25,
+        "FTP-Patator": 2
       },
-      "alert_precision": 0.9983193748074284
+      "alert_precision": 0.9992420201566492
     }
   }
 }
