@@ -28,3 +28,17 @@ TEST_FOLDS = (4,)
 
 # Bookkeeping columns, never used as model features.
 META_COLS = ["src_file", "row_id", "group", "uid", "fold"]
+
+# Random Forest configs swept in scripts/03_train_rf.py (chosen one on validation).
+RF_CONFIGS = {
+    "rf_default": {},
+    "rf_balanced": {"class_weight": "balanced_subsample"},
+    "rf_leaf5": {"min_samples_leaf": 5},
+}
+
+# Out-of-fold IDS on the training split (scripts/05_oof_alerts.py).
+N_OOF_FOLDS = 5
+# Training alerts handed to the LLM trainer: about this many (see alerts.sample_alerts).
+TRAIN_ALERT_BUDGET = 30_000
+# True alerts with IDS confidence below this are always kept when sampling.
+HARD_CONFIDENCE = 0.9
