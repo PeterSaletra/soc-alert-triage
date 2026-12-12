@@ -3,14 +3,22 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
-from demo_data import PRIORITIES, STATUSES, load_alerts
+from demo_data import CLASSES, PRIORITIES, STATUSES, load_alerts
 
 
 DEMO_ALERTS = Path(__file__).with_name("alerts_demo.jsonl")
 REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
+STYLE_PATH = Path(__file__).with_name("style.css")
+PRIORITY_COLORS = {"Wysoki": "#F192A4", "Średni": "#E8BD70", "Niski": "#6DCAC3"}
+NAVIGATION = {
+    "Dashboard": ":material/dashboard: Dashboard",
+    "Alerty": ":material/notifications: Alerty",
+    "Wyniki eksperymentu": ":material/monitoring: Wyniki eksperymentu",
+}
 
 
 def parse_args():
@@ -25,34 +33,72 @@ def parse_args():
     return args
 
 
+def format_count(count):
+    return f"{count:,}".replace(",", " ")
+
+
+def show_distribution(title, counts, colors):
+    st.subheader(title, anchor=False)
+    total = sum(counts.values())
+    rows = []
+    for label, count in counts.items():
+        share = count / total
+        rows.append({
+            "Kategoria": label,
+            "Liczba alertów": count,
+            "Udział": f"{share:.1%}".replace(".", ","),
+            "Wartość": format_count(count),
+        })
+
+    chart = alt.Chart(pd.DataFrame(rows)).encode(
+        x=alt.X("Liczba alertów:Q", axis=None, scale=alt.Scale(domain=[0, max(counts.values()) * 1.32])),
+        y=alt.Y(
+            "Kategoria:N",
+            sort=list(counts),
+            axis=alt.Axis(title=None, ticks=False, domain=False, labelPadding=10, labelFontSize=13),
+        ),
+    )
+    bars = chart.mark_bar(size=16, cornerRadiusEnd=4).encode(
+        color=alt.Color("Kategoria:N", scale=alt.Scale(domain=list(colors), range=list(colors.values())), legend=None),
+        tooltip=["Kategoria:N", alt.Tooltip("Wartość:N", title="Liczba alertów"), "Udział:N"],
+    )
+    values = chart.mark_text(align="left", dx=8, fontSize=14, color="#EDF3FC").encode(text="Wartość:N")
+    st.altair_chart(
+        (bars + values)
+        .properties(height=144, description=title, background="#0D1420")
+        .configure_axisY(labelColor="#EDF3FC")
+        .configure_view(stroke=None)
+    )
+
+
 def show_dashboard(alerts):
-    st.header("Dashboard")
     classes = Counter(alert.ids_pred for alert in alerts)
     priorities = Counter(alert.priority[0] for alert in alerts)
     statuses = Counter(alert.status for alert in alerts)
-    columns = st.columns(4)
-    columns[0].metric("Alerty IDS", len(alerts))
-    columns[1].metric("Wysoki priorytet", priorities["Wysoki"])
-    columns[2].metric("Do weryfikacji", statuses["Do weryfikacji"])
-    columns[3].metric("Z predykcją Llamy", sum(alert.llm_pred is not None for alert in alerts))
+    with st.container(key="dashboard_summary"):
+        columns = st.columns(4)
+        columns[0].metric("Alerty IDS", format_count(len(alerts)), border=True)
+        columns[1].metric("Wysoki priorytet", format_count(priorities["Wysoki"]), border=True)
+        columns[2].metric("Do weryfikacji", format_count(statuses["Do weryfikacji"]), border=True)
+        coverage = sum(alert.llm_pred is not None for alert in alerts)
+        columns[3].metric("Z predykcją Llamy", format_count(coverage), border=True)
 
     left, right = st.columns(2)
-    with left:
-        st.subheader("Kategorie IDS")
-        st.bar_chart(pd.Series(classes, name="Alerty"), y_label="Liczba alertów", color="#3577c2")
-    with right:
-        st.subheader("Priorytety demonstracyjne")
+    with left.container(border=True):
+        counts = {label: classes[label] for label in CLASSES[1:]}
+        show_distribution("Kategorie IDS", counts, {"DoS Hulk": "#77A9FF", "FTP-Patator": "#A99AFF"})
+    with right.container(border=True):
         counts = {priority: priorities[priority] for priority in PRIORITIES}
-        st.bar_chart(pd.Series(counts, name="Alerty"), y_label="Liczba alertów", color="#1e8a77")
+        show_distribution("Priorytety demonstracyjne", counts, PRIORITY_COLORS)
 
 
 def show_alerts(alerts, synthetic):
-    st.header("Alerty")
-    first, second, third = st.columns(3)
-    categories = first.multiselect("Kategoria IDS", sorted({alert.ids_pred for alert in alerts}))
-    priorities = second.multiselect("Priorytet", PRIORITIES)
-    statuses = third.multiselect("Status", STATUSES)
-    query = st.text_input("Szukaj po ID").strip().casefold()
+    with st.container(border=True):
+        first, second, third, fourth = st.columns(4)
+        categories = first.multiselect("Kategoria IDS", sorted({alert.ids_pred for alert in alerts}), placeholder="Wszystkie")
+        priorities = second.multiselect("Priorytet", PRIORITIES, placeholder="Wszystkie")
+        statuses = third.multiselect("Status", STATUSES, placeholder="Wszystkie")
+        query = fourth.text_input("Szukaj po ID").strip().casefold()
     matches = {
         alert.id: alert
         for alert in alerts
@@ -65,33 +111,44 @@ def show_alerts(alerts, synthetic):
         st.info("Brak alertów pasujących do filtrów.")
         return
 
-    st.caption(f"Alerty spełniające filtry: {len(matches)} z {len(alerts)}")
-    st.dataframe(
-        [
-            {
-                "ID": alert.id,
-                "Kategoria IDS": alert.ids_pred,
-                "Pewność IDS": f"{alert.confidence:.1%}",
-                "Priorytet": alert.priority[0],
-                "Status": alert.status,
-            }
-            for alert in matches.values()
-        ],
-        hide_index=True,
-    )
-    selected_id = st.selectbox("Wybierz alert", tuple(matches))
-    show_alert_details(matches[selected_id], synthetic)
+    left, right = st.columns([1.2, 1])
+    with left.container(border=True):
+        st.subheader("Lista alertów", anchor=False)
+        st.caption(f"Alerty spełniające filtry: {format_count(len(matches))} z {format_count(len(alerts))}")
+        st.dataframe(
+            [
+                {
+                    "ID": alert.id,
+                    "Kategoria IDS": alert.ids_pred,
+                    "Priorytet": alert.priority[0],
+                    "Status": alert.status,
+                    "Pewność IDS": alert.confidence,
+                }
+                for alert in matches.values()
+            ],
+            hide_index=True,
+            column_config={
+                "ID": st.column_config.TextColumn(width=176),
+                "Kategoria IDS": st.column_config.TextColumn(width=94),
+                "Priorytet": st.column_config.TextColumn(width=82),
+                "Status": st.column_config.TextColumn(width=83),
+                "Pewność IDS": st.column_config.NumberColumn(width=96, format="percent"),
+            },
+        )
+    with right.container(border=True):
+        st.subheader("Szczegóły alertu", anchor=False)
+        selected_id = st.selectbox("Wybierz alert", tuple(matches))
+        show_alert_details(matches[selected_id], synthetic)
 
 
 def show_alert_details(alert, synthetic):
-    st.subheader(f"Alert {alert.id}")
     priority, reason = alert.priority
-    left, middle, right = st.columns(3)
+    left, middle = st.columns(2)
     left.metric("Predykcja IDS", alert.ids_pred)
     left.caption(f"Pewność IDS: {alert.confidence:.1%}")
     middle.metric("Llama · symulacja" if synthetic else "Predykcja Llamy", alert.llm_pred or "Brak wyniku")
-    right.metric("Priorytet demonstracyjny", priority)
-    right.caption(reason)
+    st.metric("Priorytet demonstracyjny", priority)
+    st.caption(reason)
     st.caption(f"Status: {alert.status}")
 
     st.markdown("**Obserwacje przepływu**")
@@ -108,7 +165,6 @@ def read_report(path):
 
 
 def show_experiment(alerts, reports_dir, llm_report_path):
-    st.header("Wyniki eksperymentu")
     split = st.radio(
         "Zbiór", ("test", "val"),
         format_func={"test": "Test", "val": "Walidacja"}.get,
@@ -124,9 +180,9 @@ def show_experiment(alerts, reports_dir, llm_report_path):
     st.subheader("Random Forest · wszystkie przepływy")
     st.caption("Źródło: raport bazowy Random Forest (03_rf_report.json).")
     first, second, third = st.columns(3)
-    first.metric("Macro-F1", f"{rf_report['macro_f1']:.4f}")
-    second.metric("Accuracy", f"{rf_report['accuracy']:.4f}")
-    third.metric("Ataki pominięte przez IDS", rf_report["alerts"]["missed_attack"])
+    first.metric("Macro-F1", f"{rf_report['macro_f1']:.4f}", border=True)
+    second.metric("Accuracy", f"{rf_report['accuracy']:.4f}", border=True)
+    third.metric("Ataki pominięte przez IDS", format_count(rf_report["alerts"]["missed_attack"]), border=True)
     st.dataframe(
         [
             {
@@ -142,7 +198,7 @@ def show_experiment(alerts, reports_dir, llm_report_path):
     )
 
     st.subheader("Triage · alerty wygenerowane przez IDS")
-    st.caption(f"Alerty w raporcie: {summary['n_alerts']:,}".replace(",", " "))
+    st.caption(f"Alerty w raporcie: {format_count(summary['n_alerts'])}")
     rows = []
     for rule, metrics in summary["confidence_threshold_baseline"].items():
         rows.append({
@@ -210,14 +266,17 @@ def main():
     args = parse_args()
     synthetic = args.alerts is None
     st.set_page_config(page_title="SOC · Triage alertów", layout="wide")
-    st.title("Triage alertów SOC")
+    st.html(STYLE_PATH)
+    with st.sidebar:
+        st.header("Triage SOC", anchor=False)
+        page = st.radio("Widok", tuple(NAVIGATION), format_func=NAVIGATION.get, key="soc_navigation")
+    st.title("Pulpit alertów" if page == "Dashboard" else page, anchor=False)
     if synthetic:
-        st.info("Tryb demonstracyjny · syntetyczne alerty i symulowane odpowiedzi Llamy.")
+        st.info("Tryb demonstracyjny · syntetyczne alerty i symulowane odpowiedzi Llamy.", icon=":material/science:")
     elif args.llm is None:
-        st.info("Zapisane alerty IDS · oczekujemy na plik predykcji Llamy.")
+        st.info("Zapisane alerty IDS · oczekujemy na plik predykcji Llamy.", icon=":material/database:")
     else:
         st.caption("Zapisane alerty IDS i predykcje Llamy z eksperymentu.")
-    page = st.sidebar.radio("Widok", ("Dashboard", "Alerty", "Wyniki eksperymentu"))
     try:
         alerts = load_alerts(args.alerts or DEMO_ALERTS, args.llm, synthetic)
     except (OSError, ValueError) as error:
