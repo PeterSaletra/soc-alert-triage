@@ -1,11 +1,16 @@
 # soc-alert-triage
 
+<<<<<<< HEAD
 Triage alertów IDS: klasyczny Random Forest generuje alerty, a Llama 3.2 1B Instruct dostrojona metodą LoRA ocenia, które z nich są prawdziwe. Opcjonalny eksperyment to porównanie z Llamą z trenowaną głowicą klasyfikacyjną i zamrożoną bazą. Zakres i uzasadnienia: [.github/PROJECT_OVERVIEW.md](.github/PROJECT_OVERVIEW.md). Lista zadań: [TASKS.md](TASKS.md).
+=======
+Triage alertów IDS: klasyczny Random Forest generuje alerty, Llama 3.2 1B Instruct z nową głowicą klasyfikacyjną ocenia, które z nich są prawdziwe. Zakres i uzasadnienia: [.github/PROJECT_OVERVIEW.md](.github/PROJECT_OVERVIEW.md). Lista zadań: [TASKS.md](TASKS.md).
+>>>>>>> main
 
 ## Dane
 
 CIC-IDS2017, oryginalne CSV (MachineLearningCVE, 8 plików dziennych, 2 830 743 przepływy). Zostają trzy klasy: `BENIGN`, `DoS Hulk`, `FTP-Patator`.
 
+<<<<<<< HEAD
 Oficjalny link UNB z bezpośrednim pobraniem już nie działa. Korzystamy z publicznego mirrora HF `c01dsnap/CIC-IDS2017`, rewizja `4e9edfa727f800b6f595bc2ee7420527156562b2`. Skrypt pobierania sprawdza rozmiar i SHA-256 wszystkich ośmiu CSV, wznawia nieukończone pobrania i nie wymaga konta HF.
 
 Po przygotowaniu środowiska Python:
@@ -132,6 +137,23 @@ Przygotowanie danych i uruchomienie IDS na Windows:
 
 ### Dane i IDS (Linux / macOS)
 
+=======
+Oficjalny link UNB z bezpośrednim pobraniem już nie działa. Pliki pobrano z mirrora HF `c01dsnap/CIC-IDS2017`; liczebności wszystkich 15 etykiet zgadzają się z opublikowanymi (suma 2 830 743).
+
+```bash
+mkdir -p data/raw/cicids2017_ml && cd data/raw/cicids2017_ml
+for f in Monday-WorkingHours Tuesday-WorkingHours Wednesday-workingHours \
+         Thursday-WorkingHours-Morning-WebAttacks Thursday-WorkingHours-Afternoon-Infilteration \
+         Friday-WorkingHours-Morning Friday-WorkingHours-Afternoon-PortScan Friday-WorkingHours-Afternoon-DDos; do
+  curl -L --fail -O "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/$f.pcap_ISCX.csv"
+done
+```
+
+`data/` i `models/` są w `.gitignore`.
+
+## Uruchomienie
+
+>>>>>>> main
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/python -I scripts/01_prepare_data.py   # liczebności, NaN, Inf, duplikaty
