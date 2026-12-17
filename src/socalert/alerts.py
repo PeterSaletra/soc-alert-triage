@@ -3,7 +3,7 @@
 alert = IDS predicted an attack class. Record layout (identical in every split):
 
   id         "<split>-<uid>"
-  card       fixed-format text for the LLM (see cards.py). The ONLY model input.
+  card       full text (see cards.py). LoRA uses a compact view of the same fields.
   ids_pred   IDS predicted class (also printed on the card)
   ids_proba  IDS class scores (also printed on the card, rounded to 2 decimals)
   observations  flow fields shown on the card, as readable name -> value

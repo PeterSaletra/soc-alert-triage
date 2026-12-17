@@ -1,0 +1,13 @@
+{
+  "scope": "administrative notes for the fixed synthetic team demo",
+  "device": "AMD Radeon RX 9070 XT",
+  "records": 6,
+  "unique_status_combinations": 3,
+  "accepted_lora": 6,
+  "template_fallback": 0,
+  "load_seconds": 24.65415989991743,
+  "generation_seconds": 5.554691199911758,
+  "classification_performed": false,
+  "human_review_required": true,
+  "limitation": "Administrative fields only; not a prediction, security verdict or priority."
+}

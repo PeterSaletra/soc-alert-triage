@@ -1,7 +1,7 @@
 """Alert cards: fixed-format English text built from flow observations + IDS output.
 
 The reference label is NEVER part of the card text. It travels separately in the
-`reference` field of the JSONL record, for evaluation only.
+`reference` field of the JSONL record, for training targets and evaluation only.
 """
 import math
 

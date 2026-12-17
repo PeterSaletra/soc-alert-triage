@@ -1,0 +1,152 @@
+{
+  "split": "test",
+  "n_alerts": 35654,
+  "adapter_sha256": "e6b5bd7a08921a05bb5abb173c8c7e140bb25eeef03b5284f8075118d77c8fab",
+  "alerts_sha256": "d2540c87dca013c150f655b86a80d02b971d3e5f397f4c29a26d9a3e0fb5596c",
+  "prompt_version": "flow8-ids-bands-v1",
+  "selected_epoch": 5,
+  "batch_size": 64,
+  "inference_seconds_excluding_load_and_encoding": 132.04606020000006,
+  "peak_gpu_gib": 2.725182056427002,
+  "overall": {
+    "false_alarms_rejected": 5,
+    "false_alarms_total": 11,
+    "attack_alerts_rejected": 11,
+    "attack_alerts_total": 35643
+  },
+  "by_ids_pred": {
+    "DoS Hulk": {
+      "false_alarms_rejected": 5,
+      "false_alarms_total": 11,
+      "attack_alerts_rejected": 11,
+      "attack_alerts_total": 34357
+    },
+    "FTP-Patator": {
+      "false_alarms_rejected": 0,
+      "false_alarms_total": 0,
+      "attack_alerts_rejected": 0,
+      "attack_alerts_total": 1286
+    }
+  },
+  "classification": {
+    "labels": [
+      "BENIGN",
+      "DoS Hulk",
+      "FTP-Patator"
+    ],
+    "confusion_matrix": [
+      [
+        5,
+        6,
+        0
+      ],
+      [
+        11,
+        34346,
+        0
+      ],
+      [
+        0,
+        0,
+        1286
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.3125,
+        "recall": 0.45454545454545453,
+        "f1": 0.37037037037037035,
+        "support": 11
+      },
+      "DoS Hulk": {
+        "precision": 0.9998253376804844,
+        "recall": 0.9996798323485753,
+        "f1": 0.9997525797202695,
+        "support": 34357
+      },
+      "FTP-Patator": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1286
+      }
+    },
+    "macro_f1": 0.7900409833635466,
+    "macro_f1_attacks_only": 0.9998762898601348,
+    "accuracy": 0.9995231951534189
+  },
+  "ids_on_same_alerts": {
+    "labels": [
+      "BENIGN",
+      "DoS Hulk",
+      "FTP-Patator"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        34357,
+        0
+      ],
+      [
+        0,
+        0,
+        1286
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      "DoS Hulk": {
+        "precision": 0.9996799348230913,
+        "recall": 1.0,
+        "f1": 0.9998399417970171,
+        "support": 34357
+      },
+      "FTP-Patator": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1286
+      }
+    },
+    "macro_f1": 0.666613313932339,
+    "macro_f1_attacks_only": 0.9999199708985085,
+    "accuracy": 0.9996914792169181
+  },
+  "ids_thresholds": {
+    "0.6": {
+      "false_alarms_rejected": 4,
+      "false_alarms_total": 11,
+      "attack_alerts_rejected": 34,
+      "attack_alerts_total": 35643
+    },
+    "0.7": {
+      "false_alarms_rejected": 8,
+      "false_alarms_total": 11,
+      "attack_alerts_rejected": 68,
+      "attack_alerts_total": 35643
+    },
+    "0.8": {
+      "false_alarms_rejected": 10,
+      "false_alarms_total": 11,
+      "attack_alerts_rejected": 146,
+      "attack_alerts_total": 35643
+    },
+    "0.9": {
+      "false_alarms_rejected": 10,
+      "false_alarms_total": 11,
+      "attack_alerts_rejected": 262,
+      "attack_alerts_total": 35643
+    }
+  },
+  "predictions_sha256": "836f39290a2e64a7f60d28018c0a1056c5ea15b471f9c21826878930391aba3e"
+}

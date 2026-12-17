@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "soc-alert-triage"
 version = "0.1.0"
-description = "IDS alert triage: Random Forest alert source + Llama classification head"
+description = "IDS alert triage with Random Forest and Llama 3.2 Instruct + LoRA"
 requires-python = ">=3.10"
 dependencies = [
     "numpy",

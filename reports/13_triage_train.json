@@ -1,0 +1,400 @@
+{
+  "checkpoint": "Llama-3.2-1B-Instruct-f16.gguf",
+  "system": "Classify the IDS alert. Reply A for BENIGN, B for DoS Hulk, C for FTP-Patator.",
+  "codes": {
+    "A": "BENIGN",
+    "B": "DoS Hulk",
+    "C": "FTP-Patator"
+  },
+  "token_ids": [
+    32,
+    33,
+    34
+  ],
+  "prompt_version": "flow8-ids-bands-v1",
+  "benign_repetitions": 8,
+  "seed": 42,
+  "device": "AMD Radeon RX 9070 XT",
+  "batch_size": 32,
+  "trainable_parameters": 851968,
+  "learning_rate": 0.0001,
+  "train_counts": {
+    "DoS Hulk": 1530,
+    "FTP-Patator": 547,
+    "BENIGN": 55
+  },
+  "validation_counts": {
+    "DoS Hulk": 558,
+    "FTP-Patator": 263,
+    "BENIGN": 19
+  },
+  "validation_base": {
+    "labels": [
+      "BENIGN",
+      "DoS Hulk",
+      "FTP-Patator"
+    ],
+    "confusion_matrix": [
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        558,
+        0,
+        0
+      ],
+      [
+        263,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.02261904761904762,
+        "recall": 1.0,
+        "f1": 0.04423748544819558,
+        "support": 19
+      },
+      "DoS Hulk": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 558
+      },
+      "FTP-Patator": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 263
+      }
+    },
+    "macro_f1": 0.014745828482731859,
+    "macro_f1_attacks_only": 0.0,
+    "accuracy": 0.02261904761904762,
+    "loss": 5.304191589355469
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5947125547454146,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            14,
+            0
+          ],
+          [
+            8,
+            550,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.38461538461538464,
+            "recall": 0.2631578947368421,
+            "f1": 0.3125,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.975177304964539,
+            "recall": 0.985663082437276,
+            "f1": 0.9803921568627451,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.7642973856209151,
+        "macro_f1_attacks_only": 0.9901960784313726,
+        "accuracy": 0.9738095238095238,
+        "loss": 0.11417857557535172
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2935512998083256,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            16,
+            3,
+            0
+          ],
+          [
+            62,
+            496,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.20512820512820512,
+            "recall": 0.8421052631578947,
+            "f1": 0.32989690721649484,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.9939879759519038,
+            "recall": 0.8888888888888888,
+            "f1": 0.9385052034058656,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.7561340368741202,
+        "macro_f1_attacks_only": 0.9692526017029328,
+        "accuracy": 0.9226190476190477,
+        "loss": 0.16040049493312836
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.26239292077900733,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            10,
+            0
+          ],
+          [
+            11,
+            547,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.45,
+            "recall": 0.47368421052631576,
+            "f1": 0.46153846153846156,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.9820466786355476,
+            "recall": 0.9802867383512545,
+            "f1": 0.9811659192825112,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.814234793606991,
+        "macro_f1_attacks_only": 0.9905829596412556,
+        "accuracy": 0.975,
+        "loss": 0.05666458606719971
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.19598186245786797,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            9,
+            0
+          ],
+          [
+            7,
+            551,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.5882352941176471,
+            "recall": 0.5263157894736842,
+            "f1": 0.5555555555555556,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.9839285714285714,
+            "recall": 0.9874551971326165,
+            "f1": 0.9856887298747764,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.8470814284767774,
+        "macro_f1_attacks_only": 0.9928443649373881,
+        "accuracy": 0.9809523809523809,
+        "loss": 0.0501757450401783
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1268735951375857,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            11,
+            8,
+            0
+          ],
+          [
+            5,
+            553,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.6875,
+            "recall": 0.5789473684210527,
+            "f1": 0.6285714285714286,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.9857397504456328,
+            "recall": 0.9910394265232975,
+            "f1": 0.9883824843610366,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.8723179709774884,
+        "macro_f1_attacks_only": 0.9941912421805184,
+        "accuracy": 0.9845238095238096,
+        "loss": 0.05673102289438248
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.08137097588239522,
+      "validation": {
+        "labels": [
+          "BENIGN",
+          "DoS Hulk",
+          "FTP-Patator"
+        ],
+        "confusion_matrix": [
+          [
+            10,
+            9,
+            0
+          ],
+          [
+            5,
+            553,
+            0
+          ],
+          [
+            0,
+            0,
+            263
+          ]
+        ],
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5263157894736842,
+            "f1": 0.5882352941176471,
+            "support": 19
+          },
+          "DoS Hulk": {
+            "precision": 0.9839857651245552,
+            "recall": 0.9910394265232975,
+            "f1": 0.9875,
+            "support": 558
+          },
+          "FTP-Patator": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 263
+          }
+        },
+        "macro_f1": 0.858578431372549,
+        "macro_f1_attacks_only": 0.99375,
+        "accuracy": 0.9833333333333333,
+        "loss": 0.12486209720373154
+      }
+    }
+  ],
+  "presentations_per_epoch": 2517,
+  "selected_epoch": 5,
+  "steps": 474,
+  "peak_gpu_gib": 6.715968132019043,
+  "reload_max_abs_diff": 0.0,
+  "adapter_sha256": "e6b5bd7a08921a05bb5abb173c8c7e140bb25eeef03b5284f8075118d77c8fab",
+  "total_seconds": 194.9171578999999
+}

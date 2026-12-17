@@ -1,0 +1,1 @@
+FROM ./models/merged/Llama-3.2-1B-Instruct-SOC-r16-f16.gguf

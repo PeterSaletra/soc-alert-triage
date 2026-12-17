@@ -10,12 +10,51 @@ from streamlit.testing.v1 import AppTest
 
 
 APP = Path(__file__).with_name("app.py")
+PROCESSED = APP.resolve().parents[1] / "data" / "processed"
 
 
 class DemoSmokeTest(unittest.TestCase):
     def assert_no_app_errors(self, app):
         self.assertFalse(app.exception, [item.message for item in app.exception])
         self.assertFalse(app.error, [item.value for item in app.error])
+
+    @unittest.skipUnless((PROCESSED / "llm_test.json").is_file(), "Run scripts/14_eval_triage.py first")
+    def test_triage_exports(self):
+        self.check_saved_exports("--triage", "llm_test.json")
+
+    @unittest.skipUnless((PROCESSED / "llm_optimized_test.json").is_file(), "Run the optimized evaluation first")
+    def test_optimized_exports(self):
+        self.check_saved_exports("--optimized", "llm_optimized_test.json")
+
+    def check_saved_exports(self, option, filename):
+        report = json.loads((PROCESSED / filename).read_text(encoding="utf-8"))
+        with patch.object(sys, "argv", [str(APP), option]):
+            app = AppTest.from_file(str(APP), default_timeout=30).run()
+            self.assert_no_app_errors(app)
+            if option == "--optimized":
+                self.assertTrue(any(f"r={report['rank']}" in item.value for item in app.caption))
+            self.assertEqual(app.metric[0].value, str(report["n_alerts"]))
+            self.assertEqual(app.metric[3].value, app.metric[0].value)
+            app.sidebar.radio[0].set_value("Alerty").run()
+            self.assert_no_app_errors(app)
+            self.assertIn("Opis szablonowy", app.text[0].value)
+            rejected = sum(report["overall"][key] for key in ("false_alarms_rejected", "attack_alerts_rejected"))
+            if rejected:
+                app.multiselect[3].set_value(["BENIGN"]).run()
+                self.assert_no_app_errors(app)
+                self.assertEqual(len(app.selectbox[0].options), rejected)
+            app.sidebar.radio[0].set_value("Wyniki eksperymentu").run()
+            self.assert_no_app_errors(app)
+            self.assertEqual(app.dataframe[-1].value.iloc[-1]["Macro-F1"], f"{report['classification']['macro_f1']:.4f}")
+
+    def test_saved_lora_administrative_notes(self):
+        with patch.object(sys, "argv", [str(APP)]):
+            app = AppTest.from_file(str(APP)).run()
+            self.assert_no_app_errors(app)
+            app.sidebar.radio[0].set_value("Alerty").run()
+            self.assert_no_app_errors(app)
+            self.assertTrue(any("Human confirmation required." in item.value for item in app.text))
+            self.assertTrue(any("Wygenerowana przez zapisany adapter LoRA" in item.value for item in app.caption))
 
     def test_synthetic_views(self):
         with patch.object(sys, "argv", [str(APP)]):

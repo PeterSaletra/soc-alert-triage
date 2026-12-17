@@ -21,6 +21,9 @@ SYSTEM = (
 SOURCES = ("documented", "unverified", "missing", "pending")
 MATERIALS = ("attached", "pending", "not provided")
 REVIEWS = ("queued", "started", "awaiting clarification", "handover pending")
+# Additional administrative inputs for the fixed team-demo fixture. They were
+# not part of the 48-combination training experiment.
+DEMO_REVIEW_STATUSES = ("review requested", "completed")
 CONCLUSION = "Human confirmation required."
 
 
@@ -31,7 +34,8 @@ class ReviewExample:
     review: str
 
     def __post_init__(self):
-        if self.source not in SOURCES or self.material not in MATERIALS or self.review not in REVIEWS:
+        if (self.source not in SOURCES or self.material not in MATERIALS
+                or self.review not in REVIEWS + DEMO_REVIEW_STATUSES):
             raise ValueError("Invalid administrative status")
 
     @property
